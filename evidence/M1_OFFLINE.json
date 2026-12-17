@@ -1,0 +1,1936 @@
+{
+  "datasets": {
+    "D01": {
+      "manifest": {
+        "algorithm": "v1 default_rng PCG64 permutation then permutation or weighted choice",
+        "collection": "uniform_100000",
+        "distribution": "uniform",
+        "fields": {
+          "_id": {
+            "distinct": 100000,
+            "frequency": 1,
+            "lowest_decile_count": 10000,
+            "max": 99999,
+            "min": 0,
+            "mode": 0
+          },
+          "a": {
+            "distinct": 100000,
+            "frequency": 1,
+            "lowest_decile_count": 10000,
+            "max": 99999,
+            "min": 0,
+            "mode": 0
+          },
+          "b": {
+            "distinct": 100000,
+            "frequency": 1,
+            "lowest_decile_count": 10000,
+            "max": 99999,
+            "min": 0,
+            "mode": 0
+          }
+        },
+        "id": "D01",
+        "indexes": {
+          "_id_": {
+            "_id": 1
+          },
+          "a_1": {
+            "a": 1
+          },
+          "b_1": {
+            "b": 1
+          }
+        },
+        "runtime": {
+          "dnspython": "2.9.2",
+          "numpy": "2.5.5",
+          "pymongo": "4.20.2",
+          "python": "3.14.7"
+        },
+        "schema": {
+          "_id": "int32",
+          "a": "int32",
+          "b": "int32"
+        },
+        "seed": 43,
+        "sha256": {
+          "calibration.json": "e9b999c1c7291afbaab75dcd6e3b0e4758b21474f9139c914836bbdae0871c7e",
+          "documents.jsonl": "7914ae1e4cd43486a8d38232c3693a2db7b5a05af8fa0bdcd88701b7b4909301",
+          "held_out.json": "d259ae1dfdd36a9571802316af45e31730dda00325da6ad4f539a572ae5eecb2",
+          "truth.json": "288b78362373ba450b425e4c84f31bb45b1c3119aaf3d00ae556fa5caabf3c5c"
+        },
+        "size": 100000,
+        "source_sha256": {
+          "datasets.py": "fa7e103d224976b4e0e1b19ecf27def8497dbfbf5f85b8ec211a4be594353ce2",
+          "workloads.py": "c7689cf2a25d9387f0fd116afb2a7149c4d6db4ba2e1b39817a9f32ee82e9f37"
+        },
+        "zipf_s": null
+      },
+      "verified_cases": {
+        "D01-C01": {
+          "identity": {
+            "count": 10000,
+            "sha256": "7818a0da8fc3d4f7f2a63ac52b678363322a80381cd8e6a4863bec30bd0108a2"
+          },
+          "joint_fraction": 0.1,
+          "marginal_counts": {
+            "a": 10000
+          },
+          "marginal_fractions": {
+            "a": 0.1
+          }
+        },
+        "D01-C02": {
+          "identity": {
+            "count": 10000,
+            "sha256": "f6f785fe00124dfb6ef946c14e1559cf00ca58a1fd6d49c475a7b07099d723dc"
+          },
+          "joint_fraction": 0.1,
+          "marginal_counts": {
+            "b": 10000
+          },
+          "marginal_fractions": {
+            "b": 0.1
+          }
+        },
+        "D01-C03": {
+          "identity": {
+            "count": 995,
+            "sha256": "360f0778a993dcc9cc7700f87bd2638e3183f63f2fdf5ab84bcaf45ac1e9a446"
+          },
+          "joint_fraction": 0.00995,
+          "marginal_counts": {
+            "a": 10000,
+            "b": 10000
+          },
+          "marginal_fractions": {
+            "a": 0.1,
+            "b": 0.1
+          }
+        },
+        "D01-C04": {
+          "identity": {
+            "count": 20000,
+            "sha256": "ed3257154dc395fb08b5f828e174b8ac9f01251e06f2d7b23dddad45e027de5c"
+          },
+          "joint_fraction": 0.2,
+          "marginal_counts": {
+            "a": 20000
+          },
+          "marginal_fractions": {
+            "a": 0.2
+          }
+        },
+        "D01-C05": {
+          "identity": {
+            "count": 20000,
+            "sha256": "dab56960960783715c47dcc821e1da131dfe1941a846f9a706694120ec710e34"
+          },
+          "joint_fraction": 0.2,
+          "marginal_counts": {
+            "b": 20000
+          },
+          "marginal_fractions": {
+            "b": 0.2
+          }
+        },
+        "D01-C06": {
+          "identity": {
+            "count": 3940,
+            "sha256": "2cf38ffe05d2bfc535881ce03845b209267139a7561b5c432b769c38f23a75d9"
+          },
+          "joint_fraction": 0.0394,
+          "marginal_counts": {
+            "a": 20000,
+            "b": 20000
+          },
+          "marginal_fractions": {
+            "a": 0.2,
+            "b": 0.2
+          }
+        },
+        "D01-C07": {
+          "identity": {
+            "count": 35000,
+            "sha256": "e4d0cb7b5781ec328bcb1e4181bceebeb77b9b8731146c001f56e9848290a49e"
+          },
+          "joint_fraction": 0.35,
+          "marginal_counts": {
+            "a": 35000
+          },
+          "marginal_fractions": {
+            "a": 0.35
+          }
+        },
+        "D01-C08": {
+          "identity": {
+            "count": 35000,
+            "sha256": "66ea34a68cda622b29d9cc0a5d9fd38e867c4f1bd5ef6a7a8853f157501ba414"
+          },
+          "joint_fraction": 0.35,
+          "marginal_counts": {
+            "b": 35000
+          },
+          "marginal_fractions": {
+            "b": 0.35
+          }
+        },
+        "D01-C09": {
+          "identity": {
+            "count": 12253,
+            "sha256": "5c6b206b3c8ba7095f719fe62124e19060e7acfa837d16169cd90926bcbb3f0a"
+          },
+          "joint_fraction": 0.12253,
+          "marginal_counts": {
+            "a": 35000,
+            "b": 35000
+          },
+          "marginal_fractions": {
+            "a": 0.35,
+            "b": 0.35
+          }
+        },
+        "D01-C10": {
+          "identity": {
+            "count": 50000,
+            "sha256": "58c1e857e0678ba6432755784eaa7f9389a9dda24af6a94ce8b7c133dfcd6d59"
+          },
+          "joint_fraction": 0.5,
+          "marginal_counts": {
+            "a": 50000
+          },
+          "marginal_fractions": {
+            "a": 0.5
+          }
+        },
+        "D01-C11": {
+          "identity": {
+            "count": 50000,
+            "sha256": "0bb1a51e83f903e490c49b154422e020eb9f55e4ef43e3110ffec285a54ace1c"
+          },
+          "joint_fraction": 0.5,
+          "marginal_counts": {
+            "b": 50000
+          },
+          "marginal_fractions": {
+            "b": 0.5
+          }
+        },
+        "D01-C12": {
+          "identity": {
+            "count": 25031,
+            "sha256": "b14bb796d07ffc3f72cd196173ed63a02990a1177cd86308f00d782c106db970"
+          },
+          "joint_fraction": 0.25031,
+          "marginal_counts": {
+            "a": 50000,
+            "b": 50000
+          },
+          "marginal_fractions": {
+            "a": 0.5,
+            "b": 0.5
+          }
+        },
+        "D01-C13": {
+          "identity": {
+            "count": 70000,
+            "sha256": "1dfd08bd97e9e6a4eed71493fda4a740d820a92c16ec4350ed32458633f7d61b"
+          },
+          "joint_fraction": 0.7,
+          "marginal_counts": {
+            "a": 70000
+          },
+          "marginal_fractions": {
+            "a": 0.7
+          }
+        },
+        "D01-C14": {
+          "identity": {
+            "count": 70000,
+            "sha256": "a3f5c21246bca8e1e979287570a481cd36e7ec2866d3cd2748a1400ae3b3b21e"
+          },
+          "joint_fraction": 0.7,
+          "marginal_counts": {
+            "b": 70000
+          },
+          "marginal_fractions": {
+            "b": 0.7
+          }
+        },
+        "D01-C15": {
+          "identity": {
+            "count": 49010,
+            "sha256": "e375e3bf97620a5bfdd0b567f9d23bba7be490fcff1a63443a7c3207c349db53"
+          },
+          "joint_fraction": 0.4901,
+          "marginal_counts": {
+            "a": 70000,
+            "b": 70000
+          },
+          "marginal_fractions": {
+            "a": 0.7,
+            "b": 0.7
+          }
+        },
+        "D01-C16": {
+          "identity": {
+            "count": 90000,
+            "sha256": "0e507c50a7dc227cfb99c0122bbc53ec688b19487af00c98f527c71162c96aa0"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "a": 90000
+          },
+          "marginal_fractions": {
+            "a": 0.9
+          }
+        },
+        "D01-C17": {
+          "identity": {
+            "count": 90000,
+            "sha256": "507c868b674e7793930e75a4bf847052a69baa2b01f5adda8f09e096f89f3c11"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "b": 90000
+          },
+          "marginal_fractions": {
+            "b": 0.9
+          }
+        },
+        "D01-C18": {
+          "identity": {
+            "count": 80989,
+            "sha256": "211f57bcac62640a6679b8928c09346d1c032f54c676064f2da19ccf99af6882"
+          },
+          "joint_fraction": 0.80989,
+          "marginal_counts": {
+            "a": 90000,
+            "b": 90000
+          },
+          "marginal_fractions": {
+            "a": 0.9,
+            "b": 0.9
+          }
+        },
+        "D01-E01": {
+          "identity": {
+            "count": 2000,
+            "sha256": "78ca3fe9dd3270d56b546935621154aee5588295bde142914ea95657f9f2b7df"
+          },
+          "joint_fraction": 0.02,
+          "marginal_counts": {
+            "a": 2000
+          },
+          "marginal_fractions": {
+            "a": 0.02
+          }
+        },
+        "D01-E02": {
+          "identity": {
+            "count": 35000,
+            "sha256": "ec8b8a83b7ecaebaf96f1723d9de7b2254ddf7c1cf464635728b59dd675157eb"
+          },
+          "joint_fraction": 0.35,
+          "marginal_counts": {
+            "a": 35000
+          },
+          "marginal_fractions": {
+            "a": 0.35
+          }
+        },
+        "D01-E03": {
+          "identity": {
+            "count": 60000,
+            "sha256": "88e47c3dac99fe001a6a20215d0b75cf26e61a7a1ee19b47c60ddc0c573b292b"
+          },
+          "joint_fraction": 0.6,
+          "marginal_counts": {
+            "a": 60000
+          },
+          "marginal_fractions": {
+            "a": 0.6
+          }
+        },
+        "D01-E04": {
+          "identity": {
+            "count": 90000,
+            "sha256": "e0ed879e05e62d57f70fd7b13b93b5d71805c5e9c5d12e53713b3428953ef813"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "a": 90000
+          },
+          "marginal_fractions": {
+            "a": 0.9
+          }
+        },
+        "D01-E05": {
+          "identity": {
+            "count": 2000,
+            "sha256": "702a42549200ab86a21a29ee548218edbc8db4bcf4828565a5fee9f82e4e7318"
+          },
+          "joint_fraction": 0.02,
+          "marginal_counts": {
+            "b": 2000
+          },
+          "marginal_fractions": {
+            "b": 0.02
+          }
+        },
+        "D01-E06": {
+          "identity": {
+            "count": 35000,
+            "sha256": "843d5360bd3dbfc4db0dc19e51a3b13ef93aae7fcdafceb5da546f614b0b8eb2"
+          },
+          "joint_fraction": 0.35,
+          "marginal_counts": {
+            "b": 35000
+          },
+          "marginal_fractions": {
+            "b": 0.35
+          }
+        },
+        "D01-E07": {
+          "identity": {
+            "count": 60000,
+            "sha256": "65baf57d2f884d80988a901a7380b55a97a41af56eb0de21eb348e6eba4669e8"
+          },
+          "joint_fraction": 0.6,
+          "marginal_counts": {
+            "b": 60000
+          },
+          "marginal_fractions": {
+            "b": 0.6
+          }
+        },
+        "D01-E08": {
+          "identity": {
+            "count": 90000,
+            "sha256": "f52e5c4ea4a61c4a0f792c49cdba887432ed5497186d24e3c4d8a0616012360b"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "b": 90000
+          },
+          "marginal_fractions": {
+            "b": 0.9
+          }
+        },
+        "D01-E09": {
+          "identity": {
+            "count": 8944,
+            "sha256": "af27c7cd4fcc26cdfc73b9d1e4b4b88b3cd12916e44a7693463f8087d9f1b985"
+          },
+          "joint_fraction": 0.08944,
+          "marginal_counts": {
+            "a": 10000,
+            "b": 90000
+          },
+          "marginal_fractions": {
+            "a": 0.1,
+            "b": 0.9
+          }
+        },
+        "D01-E10": {
+          "identity": {
+            "count": 8920,
+            "sha256": "7c49fa424836d04937329741927f1cc3e05e3aa71b4dd1b75a6226b16bfad83b"
+          },
+          "joint_fraction": 0.0892,
+          "marginal_counts": {
+            "a": 30000,
+            "b": 30000
+          },
+          "marginal_fractions": {
+            "a": 0.3,
+            "b": 0.3
+          }
+        },
+        "D01-E11": {
+          "identity": {
+            "count": 51949,
+            "sha256": "dcf5852340acd7551f357cf95ff69f7403923d5d8181b49e4a3878b4bbeec8ee"
+          },
+          "joint_fraction": 0.51949,
+          "marginal_counts": {
+            "a": 65000,
+            "b": 80000
+          },
+          "marginal_fractions": {
+            "a": 0.65,
+            "b": 0.8
+          }
+        },
+        "D01-E12": {
+          "identity": {
+            "count": 76496,
+            "sha256": "88e0393500b684e7c79e2307691ba114ac48b2966e47548ae1752089d883893f"
+          },
+          "joint_fraction": 0.76496,
+          "marginal_counts": {
+            "a": 85000,
+            "b": 90000
+          },
+          "marginal_fractions": {
+            "a": 0.85,
+            "b": 0.9
+          }
+        }
+      }
+    },
+    "D02": {
+      "manifest": {
+        "algorithm": "v1 default_rng PCG64 permutation then permutation or weighted choice",
+        "collection": "uniform_1000000",
+        "distribution": "uniform",
+        "fields": {
+          "_id": {
+            "distinct": 1000000,
+            "frequency": 1,
+            "lowest_decile_count": 100000,
+            "max": 999999,
+            "min": 0,
+            "mode": 0
+          },
+          "a": {
+            "distinct": 1000000,
+            "frequency": 1,
+            "lowest_decile_count": 100000,
+            "max": 999999,
+            "min": 0,
+            "mode": 0
+          },
+          "b": {
+            "distinct": 1000000,
+            "frequency": 1,
+            "lowest_decile_count": 100000,
+            "max": 999999,
+            "min": 0,
+            "mode": 0
+          }
+        },
+        "id": "D02",
+        "indexes": {
+          "_id_": {
+            "_id": 1
+          },
+          "a_1": {
+            "a": 1
+          },
+          "b_1": {
+            "b": 1
+          }
+        },
+        "runtime": {
+          "dnspython": "2.9.2",
+          "numpy": "2.5.5",
+          "pymongo": "4.20.2",
+          "python": "3.14.7"
+        },
+        "schema": {
+          "_id": "int32",
+          "a": "int32",
+          "b": "int32"
+        },
+        "seed": 43,
+        "sha256": {
+          "calibration.json": "3c59bd504c0126d4ae3a7122c1c5a099c16080981291d4f5135d9f5fbeb06961",
+          "documents.jsonl": "81e5802e8b004ff9ffec3edc1a43ea4493a0060c240e1e86088df33066db29bf",
+          "held_out.json": "fd51ba362ea3ef2ac2384f21d353a4853c39ed8a20eca9be564a0b89de185126",
+          "truth.json": "8190b1380db5ca1d684560a3bf451863d70519707b113c540a21546f76fa08f0"
+        },
+        "size": 1000000,
+        "source_sha256": {
+          "datasets.py": "fa7e103d224976b4e0e1b19ecf27def8497dbfbf5f85b8ec211a4be594353ce2",
+          "workloads.py": "c7689cf2a25d9387f0fd116afb2a7149c4d6db4ba2e1b39817a9f32ee82e9f37"
+        },
+        "zipf_s": null
+      },
+      "verified_cases": {
+        "D02-C01": {
+          "identity": {
+            "count": 100000,
+            "sha256": "af827e5463be9eeff74e0f18055583d6e44d71869930639c7211c3b5de1a0830"
+          },
+          "joint_fraction": 0.1,
+          "marginal_counts": {
+            "a": 100000
+          },
+          "marginal_fractions": {
+            "a": 0.1
+          }
+        },
+        "D02-C02": {
+          "identity": {
+            "count": 100000,
+            "sha256": "72d0bb0732cf15a9abc02b68c9b725baad9b53c24fa841b7479e7c031f025980"
+          },
+          "joint_fraction": 0.1,
+          "marginal_counts": {
+            "b": 100000
+          },
+          "marginal_fractions": {
+            "b": 0.1
+          }
+        },
+        "D02-C03": {
+          "identity": {
+            "count": 10028,
+            "sha256": "e436e0b160d81f19d6b277b10c835f8384df11b17dda7a34bf1056e366673b5d"
+          },
+          "joint_fraction": 0.010028,
+          "marginal_counts": {
+            "a": 100000,
+            "b": 100000
+          },
+          "marginal_fractions": {
+            "a": 0.1,
+            "b": 0.1
+          }
+        },
+        "D02-C04": {
+          "identity": {
+            "count": 200000,
+            "sha256": "00c029dc511119af09cd45e9fe0876ee2458bce7ca86f38dffdb79e633273899"
+          },
+          "joint_fraction": 0.2,
+          "marginal_counts": {
+            "a": 200000
+          },
+          "marginal_fractions": {
+            "a": 0.2
+          }
+        },
+        "D02-C05": {
+          "identity": {
+            "count": 200000,
+            "sha256": "84aff0d33490fa285c768139940b146da938900ca8e1ac751898b202ba59a842"
+          },
+          "joint_fraction": 0.2,
+          "marginal_counts": {
+            "b": 200000
+          },
+          "marginal_fractions": {
+            "b": 0.2
+          }
+        },
+        "D02-C06": {
+          "identity": {
+            "count": 40224,
+            "sha256": "4b6653023dd8f02d3653115e4f81248cd437e1407d2a84e8b2f24e1a25ccbcaa"
+          },
+          "joint_fraction": 0.040224,
+          "marginal_counts": {
+            "a": 200000,
+            "b": 200000
+          },
+          "marginal_fractions": {
+            "a": 0.2,
+            "b": 0.2
+          }
+        },
+        "D02-C07": {
+          "identity": {
+            "count": 350000,
+            "sha256": "aa293eabf56e14b892dd9db8697ec6f52a2ebd4cc6016bf819a234aa9e244d0c"
+          },
+          "joint_fraction": 0.35,
+          "marginal_counts": {
+            "a": 350000
+          },
+          "marginal_fractions": {
+            "a": 0.35
+          }
+        },
+        "D02-C08": {
+          "identity": {
+            "count": 350000,
+            "sha256": "9a22edc075a15452a870763a0de00cca633720db987a317c585cf7377238420e"
+          },
+          "joint_fraction": 0.35,
+          "marginal_counts": {
+            "b": 350000
+          },
+          "marginal_fractions": {
+            "b": 0.35
+          }
+        },
+        "D02-C09": {
+          "identity": {
+            "count": 122734,
+            "sha256": "defe7f4a8cbb9991cffc5a42a255d16c0e026edd64bfee38e07681263aae320f"
+          },
+          "joint_fraction": 0.122734,
+          "marginal_counts": {
+            "a": 350000,
+            "b": 350000
+          },
+          "marginal_fractions": {
+            "a": 0.35,
+            "b": 0.35
+          }
+        },
+        "D02-C10": {
+          "identity": {
+            "count": 500000,
+            "sha256": "24c8f478c36e4543b7b0a63f65ddf9fde45f7bc375ca6875f5f5b33eb37fd891"
+          },
+          "joint_fraction": 0.5,
+          "marginal_counts": {
+            "a": 500000
+          },
+          "marginal_fractions": {
+            "a": 0.5
+          }
+        },
+        "D02-C11": {
+          "identity": {
+            "count": 500000,
+            "sha256": "6b8e3f6a637160e8c65610c9508f21bef268891829a94f4031d01e95bde87e88"
+          },
+          "joint_fraction": 0.5,
+          "marginal_counts": {
+            "b": 500000
+          },
+          "marginal_fractions": {
+            "b": 0.5
+          }
+        },
+        "D02-C12": {
+          "identity": {
+            "count": 250059,
+            "sha256": "f1800edf33439ab0b893a2494b68e695da1a0cf6c0299c6e0daf97bf979bf5b3"
+          },
+          "joint_fraction": 0.250059,
+          "marginal_counts": {
+            "a": 500000,
+            "b": 500000
+          },
+          "marginal_fractions": {
+            "a": 0.5,
+            "b": 0.5
+          }
+        },
+        "D02-C13": {
+          "identity": {
+            "count": 700000,
+            "sha256": "cb65d5c0bfcca8524790b017028b007518a243b391b31b385e929d96f0700a0a"
+          },
+          "joint_fraction": 0.7,
+          "marginal_counts": {
+            "a": 700000
+          },
+          "marginal_fractions": {
+            "a": 0.7
+          }
+        },
+        "D02-C14": {
+          "identity": {
+            "count": 700000,
+            "sha256": "b04278bb595a8f208d202687dcff2ccbc74c8cf0a821ea5833f0ff5be063bd42"
+          },
+          "joint_fraction": 0.7,
+          "marginal_counts": {
+            "b": 700000
+          },
+          "marginal_fractions": {
+            "b": 0.7
+          }
+        },
+        "D02-C15": {
+          "identity": {
+            "count": 489925,
+            "sha256": "fc665090fde72994febcef298d8ae4adf8c420f24f222ef5a90181a554a4035f"
+          },
+          "joint_fraction": 0.489925,
+          "marginal_counts": {
+            "a": 700000,
+            "b": 700000
+          },
+          "marginal_fractions": {
+            "a": 0.7,
+            "b": 0.7
+          }
+        },
+        "D02-C16": {
+          "identity": {
+            "count": 900000,
+            "sha256": "dc1dbedc4646fd06017b5ba86c2736de9a2b70f84a1360fa114b42dc5049ca13"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "a": 900000
+          },
+          "marginal_fractions": {
+            "a": 0.9
+          }
+        },
+        "D02-C17": {
+          "identity": {
+            "count": 900000,
+            "sha256": "e608262f94f7d687dfc4f535289e7850c3a74fc52e61d59eeec85666be00e85d"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "b": 900000
+          },
+          "marginal_fractions": {
+            "b": 0.9
+          }
+        },
+        "D02-C18": {
+          "identity": {
+            "count": 809966,
+            "sha256": "e213750bbb7b1969100104c6ab8663a947114a3416d7d37af7c7d47581bb496f"
+          },
+          "joint_fraction": 0.809966,
+          "marginal_counts": {
+            "a": 900000,
+            "b": 900000
+          },
+          "marginal_fractions": {
+            "a": 0.9,
+            "b": 0.9
+          }
+        },
+        "D02-E01": {
+          "identity": {
+            "count": 20000,
+            "sha256": "6814b038f0f33db02ae5994eacfbe147602c19a4ea8e2f2d096e681fc3f86fa9"
+          },
+          "joint_fraction": 0.02,
+          "marginal_counts": {
+            "a": 20000
+          },
+          "marginal_fractions": {
+            "a": 0.02
+          }
+        },
+        "D02-E02": {
+          "identity": {
+            "count": 350000,
+            "sha256": "c51fe18d5633336db4838507123777881fb6f5c37e36dd849b749f0cab1f2513"
+          },
+          "joint_fraction": 0.35,
+          "marginal_counts": {
+            "a": 350000
+          },
+          "marginal_fractions": {
+            "a": 0.35
+          }
+        },
+        "D02-E03": {
+          "identity": {
+            "count": 600000,
+            "sha256": "cc84f748dde4573075c5f1e04772789cd897d72ac44c6b7d153dc769aa46830b"
+          },
+          "joint_fraction": 0.6,
+          "marginal_counts": {
+            "a": 600000
+          },
+          "marginal_fractions": {
+            "a": 0.6
+          }
+        },
+        "D02-E04": {
+          "identity": {
+            "count": 900000,
+            "sha256": "33c7c2dbc54d8d07c6466d2caa7254d35e37d249d2bcf64784b77b79bc263cce"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "a": 900000
+          },
+          "marginal_fractions": {
+            "a": 0.9
+          }
+        },
+        "D02-E05": {
+          "identity": {
+            "count": 20000,
+            "sha256": "f1e2c8ad40176a8d426deb5a8c9d13550938c844ca8f1509015d93479e73d4ef"
+          },
+          "joint_fraction": 0.02,
+          "marginal_counts": {
+            "b": 20000
+          },
+          "marginal_fractions": {
+            "b": 0.02
+          }
+        },
+        "D02-E06": {
+          "identity": {
+            "count": 350000,
+            "sha256": "05c84b048cda1b27baa2ee3ed39bf8a86fa0bb0d37d539aecdd6eb1951dad543"
+          },
+          "joint_fraction": 0.35,
+          "marginal_counts": {
+            "b": 350000
+          },
+          "marginal_fractions": {
+            "b": 0.35
+          }
+        },
+        "D02-E07": {
+          "identity": {
+            "count": 600000,
+            "sha256": "f9c635565f017e169d0e1119512878a5f9b0815394556753bd93185a6b8beb91"
+          },
+          "joint_fraction": 0.6,
+          "marginal_counts": {
+            "b": 600000
+          },
+          "marginal_fractions": {
+            "b": 0.6
+          }
+        },
+        "D02-E08": {
+          "identity": {
+            "count": 900000,
+            "sha256": "1d84ccbc331814b3f2a10a7f7376fbce59bae7e9c48cdebc3cd74db906f0d93c"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "b": 900000
+          },
+          "marginal_fractions": {
+            "b": 0.9
+          }
+        },
+        "D02-E09": {
+          "identity": {
+            "count": 89994,
+            "sha256": "e52354f138006285a3c171b9a2689a432d663bfc70ca890e0b0a2ccf592612c0"
+          },
+          "joint_fraction": 0.089994,
+          "marginal_counts": {
+            "a": 100000,
+            "b": 900000
+          },
+          "marginal_fractions": {
+            "a": 0.1,
+            "b": 0.9
+          }
+        },
+        "D02-E10": {
+          "identity": {
+            "count": 90289,
+            "sha256": "4d2ff6142d92d5d833ae2fc689485839cd709df0629261d32bac315db7999949"
+          },
+          "joint_fraction": 0.090289,
+          "marginal_counts": {
+            "a": 300000,
+            "b": 300000
+          },
+          "marginal_fractions": {
+            "a": 0.3,
+            "b": 0.3
+          }
+        },
+        "D02-E11": {
+          "identity": {
+            "count": 519897,
+            "sha256": "7de9bc0d70bff1b09b7721995a5176c0897b0178edb54b630eeb14814bc656cd"
+          },
+          "joint_fraction": 0.519897,
+          "marginal_counts": {
+            "a": 650000,
+            "b": 800000
+          },
+          "marginal_fractions": {
+            "a": 0.65,
+            "b": 0.8
+          }
+        },
+        "D02-E12": {
+          "identity": {
+            "count": 765066,
+            "sha256": "0420743b21274791f86a0ad03b46fa3439a1bd0b187a7293f793dfa1cf02e591"
+          },
+          "joint_fraction": 0.765066,
+          "marginal_counts": {
+            "a": 850000,
+            "b": 900000
+          },
+          "marginal_fractions": {
+            "a": 0.85,
+            "b": 0.9
+          }
+        }
+      }
+    },
+    "D03": {
+      "manifest": {
+        "algorithm": "v1 default_rng PCG64 permutation then permutation or weighted choice",
+        "collection": "zipf_100000",
+        "distribution": "zipf",
+        "fields": {
+          "_id": {
+            "distinct": 100000,
+            "frequency": 1,
+            "lowest_decile_count": 10000,
+            "max": 99999,
+            "min": 0,
+            "mode": 0
+          },
+          "a": {
+            "distinct": 100000,
+            "frequency": 1,
+            "lowest_decile_count": 10000,
+            "max": 99999,
+            "min": 0,
+            "mode": 0
+          },
+          "b": {
+            "distinct": 24317,
+            "frequency": 8256,
+            "lowest_decile_count": 81198,
+            "max": 99999,
+            "min": 0,
+            "mode": 0
+          }
+        },
+        "id": "D03",
+        "indexes": {
+          "_id_": {
+            "_id": 1
+          },
+          "a_1": {
+            "a": 1
+          },
+          "b_1": {
+            "b": 1
+          }
+        },
+        "runtime": {
+          "dnspython": "2.9.2",
+          "numpy": "2.5.5",
+          "pymongo": "4.20.2",
+          "python": "3.14.7"
+        },
+        "schema": {
+          "_id": "int32",
+          "a": "int32",
+          "b": "int32"
+        },
+        "seed": 43,
+        "sha256": {
+          "calibration.json": "bb01ed159cfb85e2f870a72a7cf7076d9facfe1215a321d704784dc7f17a4970",
+          "documents.jsonl": "5e2ff03f41b94e9fdc056197abe710a49ba1acaf85e19298275bb1ef0f49e925",
+          "held_out.json": "f476a3f8b957c9e6325dcfbc16149b5ea4babec723af289c758e7de2e70c9a60",
+          "truth.json": "1073a3482c8a40877047d582de6c70e762b8f21db0462799e72bcf73109d4432"
+        },
+        "size": 100000,
+        "source_sha256": {
+          "datasets.py": "fa7e103d224976b4e0e1b19ecf27def8497dbfbf5f85b8ec211a4be594353ce2",
+          "workloads.py": "c7689cf2a25d9387f0fd116afb2a7149c4d6db4ba2e1b39817a9f32ee82e9f37"
+        },
+        "zipf_s": 1
+      },
+      "verified_cases": {
+        "D03-C01": {
+          "identity": {
+            "count": 10000,
+            "sha256": "7818a0da8fc3d4f7f2a63ac52b678363322a80381cd8e6a4863bec30bd0108a2"
+          },
+          "joint_fraction": 0.1,
+          "marginal_counts": {
+            "a": 10000
+          },
+          "marginal_fractions": {
+            "a": 0.1
+          }
+        },
+        "D03-C02": {
+          "identity": {
+            "count": 12401,
+            "sha256": "49a8479df219bc48b4cf57bb1a0897c1d8bfdc293d31dff4b7f5171833395cbe"
+          },
+          "joint_fraction": 0.12401,
+          "marginal_counts": {
+            "b": 12401
+          },
+          "marginal_fractions": {
+            "b": 0.12401
+          }
+        },
+        "D03-C03": {
+          "identity": {
+            "count": 1228,
+            "sha256": "e87b79166eb1cc906264d5eaa800d176beb30e64b43cc542d8dcbffeb14984d7"
+          },
+          "joint_fraction": 0.01228,
+          "marginal_counts": {
+            "a": 10000,
+            "b": 12401
+          },
+          "marginal_fractions": {
+            "a": 0.1,
+            "b": 0.12401
+          }
+        },
+        "D03-C04": {
+          "identity": {
+            "count": 20000,
+            "sha256": "ed3257154dc395fb08b5f828e174b8ac9f01251e06f2d7b23dddad45e027de5c"
+          },
+          "joint_fraction": 0.2,
+          "marginal_counts": {
+            "a": 20000
+          },
+          "marginal_fractions": {
+            "a": 0.2
+          }
+        },
+        "D03-C05": {
+          "identity": {
+            "count": 20413,
+            "sha256": "bbca23399bd92de6e6c38f0a913fe51027689ce68749251265ee20abe412b71b"
+          },
+          "joint_fraction": 0.20413,
+          "marginal_counts": {
+            "b": 20413
+          },
+          "marginal_fractions": {
+            "b": 0.20413
+          }
+        },
+        "D03-C06": {
+          "identity": {
+            "count": 4112,
+            "sha256": "9c00315575646fdb4397bf76a2161d0d302d8664a21d02810abf7875fadd3457"
+          },
+          "joint_fraction": 0.04112,
+          "marginal_counts": {
+            "a": 20000,
+            "b": 20413
+          },
+          "marginal_fractions": {
+            "a": 0.2,
+            "b": 0.20413
+          }
+        },
+        "D03-C07": {
+          "identity": {
+            "count": 35000,
+            "sha256": "e4d0cb7b5781ec328bcb1e4181bceebeb77b9b8731146c001f56e9848290a49e"
+          },
+          "joint_fraction": 0.35,
+          "marginal_counts": {
+            "a": 35000
+          },
+          "marginal_fractions": {
+            "a": 0.35
+          }
+        },
+        "D03-C08": {
+          "identity": {
+            "count": 35026,
+            "sha256": "80a20d3e3964b83421c8b58920dacd2cc5aabe1bbdbafac7418ffbb6ecb0cce9"
+          },
+          "joint_fraction": 0.35026,
+          "marginal_counts": {
+            "b": 35026
+          },
+          "marginal_fractions": {
+            "b": 0.35026
+          }
+        },
+        "D03-C09": {
+          "identity": {
+            "count": 12286,
+            "sha256": "2f1e24a25c2bcad9ff07d0d4fe4de81bd7b1873a417864f79577a136853ca0c2"
+          },
+          "joint_fraction": 0.12286,
+          "marginal_counts": {
+            "a": 35000,
+            "b": 35026
+          },
+          "marginal_fractions": {
+            "a": 0.35,
+            "b": 0.35026
+          }
+        },
+        "D03-C10": {
+          "identity": {
+            "count": 50000,
+            "sha256": "58c1e857e0678ba6432755784eaa7f9389a9dda24af6a94ce8b7c133dfcd6d59"
+          },
+          "joint_fraction": 0.5,
+          "marginal_counts": {
+            "a": 50000
+          },
+          "marginal_fractions": {
+            "a": 0.5
+          }
+        },
+        "D03-C11": {
+          "identity": {
+            "count": 50026,
+            "sha256": "bd9aa117b517f2b59cee241551ed987b9afb132978b4e95ee9d26c14329568f3"
+          },
+          "joint_fraction": 0.50026,
+          "marginal_counts": {
+            "b": 50026
+          },
+          "marginal_fractions": {
+            "b": 0.50026
+          }
+        },
+        "D03-C12": {
+          "identity": {
+            "count": 25035,
+            "sha256": "2d20fa4da165d6269f86f294c8892210bcb0a283102d5754558e4f52f85c2f80"
+          },
+          "joint_fraction": 0.25035,
+          "marginal_counts": {
+            "a": 50000,
+            "b": 50026
+          },
+          "marginal_fractions": {
+            "a": 0.5,
+            "b": 0.50026
+          }
+        },
+        "D03-C13": {
+          "identity": {
+            "count": 70000,
+            "sha256": "1dfd08bd97e9e6a4eed71493fda4a740d820a92c16ec4350ed32458633f7d61b"
+          },
+          "joint_fraction": 0.7,
+          "marginal_counts": {
+            "a": 70000
+          },
+          "marginal_fractions": {
+            "a": 0.7
+          }
+        },
+        "D03-C14": {
+          "identity": {
+            "count": 70002,
+            "sha256": "f4241edbea036f6d2600588e0336e3d6d23cee5f6d58c453883c41954f823dc6"
+          },
+          "joint_fraction": 0.70002,
+          "marginal_counts": {
+            "b": 70002
+          },
+          "marginal_fractions": {
+            "b": 0.70002
+          }
+        },
+        "D03-C15": {
+          "identity": {
+            "count": 48993,
+            "sha256": "e702a9f8de5246192bcd179b2c384622b9a3133f233b5cbead7ed5a5f17b8550"
+          },
+          "joint_fraction": 0.48993,
+          "marginal_counts": {
+            "a": 70000,
+            "b": 70002
+          },
+          "marginal_fractions": {
+            "a": 0.7,
+            "b": 0.70002
+          }
+        },
+        "D03-C16": {
+          "identity": {
+            "count": 90000,
+            "sha256": "0e507c50a7dc227cfb99c0122bbc53ec688b19487af00c98f527c71162c96aa0"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "a": 90000
+          },
+          "marginal_fractions": {
+            "a": 0.9
+          }
+        },
+        "D03-C17": {
+          "identity": {
+            "count": 90000,
+            "sha256": "27ee7725b94f618c904d6b96b007f20bbdea6f865b28395672b164c5ee5dcf65"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "b": 90000
+          },
+          "marginal_fractions": {
+            "b": 0.9
+          }
+        },
+        "D03-C18": {
+          "identity": {
+            "count": 80971,
+            "sha256": "397cd8b86f50b616811baa084ff763e634774fe66e0ba960f0b2d5b2def0937f"
+          },
+          "joint_fraction": 0.80971,
+          "marginal_counts": {
+            "a": 90000,
+            "b": 90000
+          },
+          "marginal_fractions": {
+            "a": 0.9,
+            "b": 0.9
+          }
+        },
+        "D03-E01": {
+          "identity": {
+            "count": 2000,
+            "sha256": "78ca3fe9dd3270d56b546935621154aee5588295bde142914ea95657f9f2b7df"
+          },
+          "joint_fraction": 0.02,
+          "marginal_counts": {
+            "a": 2000
+          },
+          "marginal_fractions": {
+            "a": 0.02
+          }
+        },
+        "D03-E02": {
+          "identity": {
+            "count": 35000,
+            "sha256": "ec8b8a83b7ecaebaf96f1723d9de7b2254ddf7c1cf464635728b59dd675157eb"
+          },
+          "joint_fraction": 0.35,
+          "marginal_counts": {
+            "a": 35000
+          },
+          "marginal_fractions": {
+            "a": 0.35
+          }
+        },
+        "D03-E03": {
+          "identity": {
+            "count": 60000,
+            "sha256": "88e47c3dac99fe001a6a20215d0b75cf26e61a7a1ee19b47c60ddc0c573b292b"
+          },
+          "joint_fraction": 0.6,
+          "marginal_counts": {
+            "a": 60000
+          },
+          "marginal_fractions": {
+            "a": 0.6
+          }
+        },
+        "D03-E04": {
+          "identity": {
+            "count": 90000,
+            "sha256": "e0ed879e05e62d57f70fd7b13b93b5d71805c5e9c5d12e53713b3428953ef813"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "a": 90000
+          },
+          "marginal_fractions": {
+            "a": 0.9
+          }
+        },
+        "D03-E05": {
+          "identity": {
+            "count": 1990,
+            "sha256": "ee5568d9e61079e2b76b1a1de551b1b4b67a655925b6df510ce507cbf46cc1a0"
+          },
+          "joint_fraction": 0.0199,
+          "marginal_counts": {
+            "b": 1990
+          },
+          "marginal_fractions": {
+            "b": 0.0199
+          }
+        },
+        "D03-E06": {
+          "identity": {
+            "count": 34808,
+            "sha256": "1e8d37a75f49303ba24ccecda969dee25e5ccb5133ffa71ff64779643e1c3ca1"
+          },
+          "joint_fraction": 0.34808,
+          "marginal_counts": {
+            "b": 34808
+          },
+          "marginal_fractions": {
+            "b": 0.34808
+          }
+        },
+        "D03-E07": {
+          "identity": {
+            "count": 59589,
+            "sha256": "687fa6c5c8a0e1ad8d44eba2b453907c1b2c23c984cedd61371f51d16b5a67d9"
+          },
+          "joint_fraction": 0.59589,
+          "marginal_counts": {
+            "b": 59589
+          },
+          "marginal_fractions": {
+            "b": 0.59589
+          }
+        },
+        "D03-E08": {
+          "identity": {
+            "count": 89744,
+            "sha256": "9b1f5982238f6d589af7ce7efc196f865bfcd60115d26bb73663cb4866bed868"
+          },
+          "joint_fraction": 0.89744,
+          "marginal_counts": {
+            "b": 89744
+          },
+          "marginal_fractions": {
+            "b": 0.89744
+          }
+        },
+        "D03-E09": {
+          "identity": {
+            "count": 8640,
+            "sha256": "611b4079044c1f47d44b598bd06d571e97792e2bd9f456ff08d5335519eb7e3e"
+          },
+          "joint_fraction": 0.0864,
+          "marginal_counts": {
+            "a": 10000,
+            "b": 86744
+          },
+          "marginal_fractions": {
+            "a": 0.1,
+            "b": 0.86744
+          }
+        },
+        "D03-E10": {
+          "identity": {
+            "count": 8342,
+            "sha256": "f507212edf7e1d13de7038a44be4ba466e4c56cf0ffc2d23b88cfa9ecb6998f7"
+          },
+          "joint_fraction": 0.08342,
+          "marginal_counts": {
+            "a": 30000,
+            "b": 27691
+          },
+          "marginal_fractions": {
+            "a": 0.3,
+            "b": 0.27691
+          }
+        },
+        "D03-E11": {
+          "identity": {
+            "count": 50471,
+            "sha256": "2bc31a1aaf8381ea05f844608e5ba3f9f390ad84745ce76092dff31bf959e487"
+          },
+          "joint_fraction": 0.50471,
+          "marginal_counts": {
+            "a": 65000,
+            "b": 77599
+          },
+          "marginal_fractions": {
+            "a": 0.65,
+            "b": 0.77599
+          }
+        },
+        "D03-E12": {
+          "identity": {
+            "count": 73746,
+            "sha256": "1fcc3a2c6b9afb0359149908be692863c0f0e77a33592d882b0f603df6b26dd6"
+          },
+          "joint_fraction": 0.73746,
+          "marginal_counts": {
+            "a": 85000,
+            "b": 86744
+          },
+          "marginal_fractions": {
+            "a": 0.85,
+            "b": 0.86744
+          }
+        }
+      }
+    },
+    "D04": {
+      "manifest": {
+        "algorithm": "v1 default_rng PCG64 permutation then permutation or weighted choice",
+        "collection": "zipf_1000000",
+        "distribution": "zipf",
+        "fields": {
+          "_id": {
+            "distinct": 1000000,
+            "frequency": 1,
+            "lowest_decile_count": 100000,
+            "max": 999999,
+            "min": 0,
+            "mode": 0
+          },
+          "a": {
+            "distinct": 1000000,
+            "frequency": 1,
+            "lowest_decile_count": 100000,
+            "max": 999999,
+            "min": 0,
+            "mode": 0
+          },
+          "b": {
+            "distinct": 217082,
+            "frequency": 69660,
+            "lowest_decile_count": 840042,
+            "max": 999994,
+            "min": 0,
+            "mode": 0
+          }
+        },
+        "id": "D04",
+        "indexes": {
+          "_id_": {
+            "_id": 1
+          },
+          "a_1": {
+            "a": 1
+          },
+          "b_1": {
+            "b": 1
+          }
+        },
+        "runtime": {
+          "dnspython": "2.9.2",
+          "numpy": "2.5.5",
+          "pymongo": "4.20.2",
+          "python": "3.14.7"
+        },
+        "schema": {
+          "_id": "int32",
+          "a": "int32",
+          "b": "int32"
+        },
+        "seed": 43,
+        "sha256": {
+          "calibration.json": "577046b7ab6a61c747552be37fc7fb25210f8bc64775f3ff7aa408627d53c310",
+          "documents.jsonl": "1b080127e0be737ef221eea6d92f23e24af123275a0128f7ad129bc9bfca1e45",
+          "held_out.json": "421268dee414b931717693633fb67bbe8418c0d82d9776196d75df96119225ac",
+          "truth.json": "b23acfc9cb453697a93be6c1bb9664cf2c2c2e5a706b10219687f67de8d02eba"
+        },
+        "size": 1000000,
+        "source_sha256": {
+          "datasets.py": "fa7e103d224976b4e0e1b19ecf27def8497dbfbf5f85b8ec211a4be594353ce2",
+          "workloads.py": "c7689cf2a25d9387f0fd116afb2a7149c4d6db4ba2e1b39817a9f32ee82e9f37"
+        },
+        "zipf_s": 1
+      },
+      "verified_cases": {
+        "D04-C01": {
+          "identity": {
+            "count": 100000,
+            "sha256": "af827e5463be9eeff74e0f18055583d6e44d71869930639c7211c3b5de1a0830"
+          },
+          "joint_fraction": 0.1,
+          "marginal_counts": {
+            "a": 100000
+          },
+          "marginal_fractions": {
+            "a": 0.1
+          }
+        },
+        "D04-C02": {
+          "identity": {
+            "count": 104524,
+            "sha256": "9ac9a18750cbf48d94d172cf60e8d1ea0c4e23b4a83cd5ab7c07883b2aa83771"
+          },
+          "joint_fraction": 0.104524,
+          "marginal_counts": {
+            "b": 104524
+          },
+          "marginal_fractions": {
+            "b": 0.104524
+          }
+        },
+        "D04-C03": {
+          "identity": {
+            "count": 10496,
+            "sha256": "0b85e256ba537b9eeba57434ebf4e596db31a1a0d70aa8cf77e1656e284e8b93"
+          },
+          "joint_fraction": 0.010496,
+          "marginal_counts": {
+            "a": 100000,
+            "b": 104524
+          },
+          "marginal_fractions": {
+            "a": 0.1,
+            "b": 0.104524
+          }
+        },
+        "D04-C04": {
+          "identity": {
+            "count": 200000,
+            "sha256": "00c029dc511119af09cd45e9fe0876ee2458bce7ca86f38dffdb79e633273899"
+          },
+          "joint_fraction": 0.2,
+          "marginal_counts": {
+            "a": 200000
+          },
+          "marginal_fractions": {
+            "a": 0.2
+          }
+        },
+        "D04-C05": {
+          "identity": {
+            "count": 203893,
+            "sha256": "3c7b1a41e16444cb039bd19feab4566b7ea930c8bff26b5f0a2d056f83d95ccd"
+          },
+          "joint_fraction": 0.203893,
+          "marginal_counts": {
+            "b": 203893
+          },
+          "marginal_fractions": {
+            "b": 0.203893
+          }
+        },
+        "D04-C06": {
+          "identity": {
+            "count": 40766,
+            "sha256": "ea95063e1af8bfccb642700fdac7ce407ed8f1b57b0e20e698e062b8d3a2b1f4"
+          },
+          "joint_fraction": 0.040766,
+          "marginal_counts": {
+            "a": 200000,
+            "b": 203893
+          },
+          "marginal_fractions": {
+            "a": 0.2,
+            "b": 0.203893
+          }
+        },
+        "D04-C07": {
+          "identity": {
+            "count": 350000,
+            "sha256": "aa293eabf56e14b892dd9db8697ec6f52a2ebd4cc6016bf819a234aa9e244d0c"
+          },
+          "joint_fraction": 0.35,
+          "marginal_counts": {
+            "a": 350000
+          },
+          "marginal_fractions": {
+            "a": 0.35
+          }
+        },
+        "D04-C08": {
+          "identity": {
+            "count": 350758,
+            "sha256": "9c7d495c9142d006a436c44296ef0818e201cf0f04e6e18aabe6acef23837431"
+          },
+          "joint_fraction": 0.350758,
+          "marginal_counts": {
+            "b": 350758
+          },
+          "marginal_fractions": {
+            "b": 0.350758
+          }
+        },
+        "D04-C09": {
+          "identity": {
+            "count": 122478,
+            "sha256": "ac17480c5c9dd30b2aca59ab79ae72691534cccd7018ca5ae51ef3e69581f398"
+          },
+          "joint_fraction": 0.122478,
+          "marginal_counts": {
+            "a": 350000,
+            "b": 350758
+          },
+          "marginal_fractions": {
+            "a": 0.35,
+            "b": 0.350758
+          }
+        },
+        "D04-C10": {
+          "identity": {
+            "count": 500000,
+            "sha256": "24c8f478c36e4543b7b0a63f65ddf9fde45f7bc375ca6875f5f5b33eb37fd891"
+          },
+          "joint_fraction": 0.5,
+          "marginal_counts": {
+            "a": 500000
+          },
+          "marginal_fractions": {
+            "a": 0.5
+          }
+        },
+        "D04-C11": {
+          "identity": {
+            "count": 500037,
+            "sha256": "bdc8378d5a32cc2cf59bfbce89a0ad43c2f91c137e5663478eff1547ad1469cc"
+          },
+          "joint_fraction": 0.500037,
+          "marginal_counts": {
+            "b": 500037
+          },
+          "marginal_fractions": {
+            "b": 0.500037
+          }
+        },
+        "D04-C12": {
+          "identity": {
+            "count": 249690,
+            "sha256": "ccf7a2d5b7a63ebb962c39012ec625759ae228188872a512408c523a11918e8d"
+          },
+          "joint_fraction": 0.24969,
+          "marginal_counts": {
+            "a": 500000,
+            "b": 500037
+          },
+          "marginal_fractions": {
+            "a": 0.5,
+            "b": 0.500037
+          }
+        },
+        "D04-C13": {
+          "identity": {
+            "count": 700000,
+            "sha256": "cb65d5c0bfcca8524790b017028b007518a243b391b31b385e929d96f0700a0a"
+          },
+          "joint_fraction": 0.7,
+          "marginal_counts": {
+            "a": 700000
+          },
+          "marginal_fractions": {
+            "a": 0.7
+          }
+        },
+        "D04-C14": {
+          "identity": {
+            "count": 700007,
+            "sha256": "40c7a37895cd5c290e478e358fc539b782d1f5667bae8e4aa4c9c0f201901e78"
+          },
+          "joint_fraction": 0.700007,
+          "marginal_counts": {
+            "b": 700007
+          },
+          "marginal_fractions": {
+            "b": 0.700007
+          }
+        },
+        "D04-C15": {
+          "identity": {
+            "count": 489914,
+            "sha256": "dddd9060462ba5913ee7f1cbfc229ba35af86d1449cbf292bfac9d426594c88c"
+          },
+          "joint_fraction": 0.489914,
+          "marginal_counts": {
+            "a": 700000,
+            "b": 700007
+          },
+          "marginal_fractions": {
+            "a": 0.7,
+            "b": 0.700007
+          }
+        },
+        "D04-C16": {
+          "identity": {
+            "count": 900000,
+            "sha256": "dc1dbedc4646fd06017b5ba86c2736de9a2b70f84a1360fa114b42dc5049ca13"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "a": 900000
+          },
+          "marginal_fractions": {
+            "a": 0.9
+          }
+        },
+        "D04-C17": {
+          "identity": {
+            "count": 900000,
+            "sha256": "6db11070465286d15dd156e7e24dbc0b6eb49c23403695d6431632c26506be17"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "b": 900000
+          },
+          "marginal_fractions": {
+            "b": 0.9
+          }
+        },
+        "D04-C18": {
+          "identity": {
+            "count": 809972,
+            "sha256": "fbed8bc8c4f1b5a82fd202bd14b10b845e9bde779d7bf1d8c4d11c621b88cff5"
+          },
+          "joint_fraction": 0.809972,
+          "marginal_counts": {
+            "a": 900000,
+            "b": 900000
+          },
+          "marginal_fractions": {
+            "a": 0.9,
+            "b": 0.9
+          }
+        },
+        "D04-E01": {
+          "identity": {
+            "count": 20000,
+            "sha256": "6814b038f0f33db02ae5994eacfbe147602c19a4ea8e2f2d096e681fc3f86fa9"
+          },
+          "joint_fraction": 0.02,
+          "marginal_counts": {
+            "a": 20000
+          },
+          "marginal_fractions": {
+            "a": 0.02
+          }
+        },
+        "D04-E02": {
+          "identity": {
+            "count": 350000,
+            "sha256": "c51fe18d5633336db4838507123777881fb6f5c37e36dd849b749f0cab1f2513"
+          },
+          "joint_fraction": 0.35,
+          "marginal_counts": {
+            "a": 350000
+          },
+          "marginal_fractions": {
+            "a": 0.35
+          }
+        },
+        "D04-E03": {
+          "identity": {
+            "count": 600000,
+            "sha256": "cc84f748dde4573075c5f1e04772789cd897d72ac44c6b7d153dc769aa46830b"
+          },
+          "joint_fraction": 0.6,
+          "marginal_counts": {
+            "a": 600000
+          },
+          "marginal_fractions": {
+            "a": 0.6
+          }
+        },
+        "D04-E04": {
+          "identity": {
+            "count": 900000,
+            "sha256": "33c7c2dbc54d8d07c6466d2caa7254d35e37d249d2bcf64784b77b79bc263cce"
+          },
+          "joint_fraction": 0.9,
+          "marginal_counts": {
+            "a": 900000
+          },
+          "marginal_fractions": {
+            "a": 0.9
+          }
+        },
+        "D04-E05": {
+          "identity": {
+            "count": 19967,
+            "sha256": "dbf954696bcc94125275e026c7c22e407789455cf58b2f95b39d9e5b175c13a7"
+          },
+          "joint_fraction": 0.019967,
+          "marginal_counts": {
+            "b": 19967
+          },
+          "marginal_fractions": {
+            "b": 0.019967
+          }
+        },
+        "D04-E06": {
+          "identity": {
+            "count": 341272,
+            "sha256": "a0d1bcbf4d8cf1a78a39592ad882df440f23e60720d860b0d032958c07953f41"
+          },
+          "joint_fraction": 0.341272,
+          "marginal_counts": {
+            "b": 341272
+          },
+          "marginal_fractions": {
+            "b": 0.341272
+          }
+        },
+        "D04-E07": {
+          "identity": {
+            "count": 596108,
+            "sha256": "917e99fe4fcf885707805270301482bd483217c4415099e5fff07a401908eaf3"
+          },
+          "joint_fraction": 0.596108,
+          "marginal_counts": {
+            "b": 596108
+          },
+          "marginal_fractions": {
+            "b": 0.596108
+          }
+        },
+        "D04-E08": {
+          "identity": {
+            "count": 875476,
+            "sha256": "04e4c20d7e41a490c18eee6cb9592b12e21922c0f0e4517dd63d5ec2cf12efe2"
+          },
+          "joint_fraction": 0.875476,
+          "marginal_counts": {
+            "b": 875476
+          },
+          "marginal_fractions": {
+            "b": 0.875476
+          }
+        },
+        "D04-E09": {
+          "identity": {
+            "count": 88009,
+            "sha256": "8fd044ed8e47d9e2bc624e4477f0e77fbaea8bef08ae6ea45f1411aa7f6e6946"
+          },
+          "joint_fraction": 0.088009,
+          "marginal_counts": {
+            "a": 100000,
+            "b": 880340
+          },
+          "marginal_fractions": {
+            "a": 0.1,
+            "b": 0.88034
+          }
+        },
+        "D04-E10": {
+          "identity": {
+            "count": 88740,
+            "sha256": "16efff5f1568f7836d56e45594ba0cecee36f848d6ec6ab5cf73b6c7a6d2c9df"
+          },
+          "joint_fraction": 0.08874,
+          "marginal_counts": {
+            "a": 300000,
+            "b": 295894
+          },
+          "marginal_fractions": {
+            "a": 0.3,
+            "b": 0.295894
+          }
+        },
+        "D04-E11": {
+          "identity": {
+            "count": 517057,
+            "sha256": "f7c1ab2fa2e48f77099459dbeb802b98805848a4a2bcd695ec11db5421f4e0fd"
+          },
+          "joint_fraction": 0.517057,
+          "marginal_counts": {
+            "a": 650000,
+            "b": 795476
+          },
+          "marginal_fractions": {
+            "a": 0.65,
+            "b": 0.795476
+          }
+        },
+        "D04-E12": {
+          "identity": {
+            "count": 748154,
+            "sha256": "1236ec7007a655a3244fddcacc786096fe162a60bf85e3cf026cfe8a90d496d6"
+          },
+          "joint_fraction": 0.748154,
+          "marginal_counts": {
+            "a": 850000,
+            "b": 880340
+          },
+          "marginal_fractions": {
+            "a": 0.85,
+            "b": 0.88034
+          }
+        }
+      }
+    }
+  },
+  "inventory": {
+    "D01": "ece1204e8eeda268340cd73015af59da65aac16740932935db00bf6ab84de874",
+    "D02": "338a844f499b0daea2ec8f6df99f7e623200fdd0714eca7543a1db5e418c1cd4",
+    "D03": "e9600360adb634dba30ae4a45c25ce2349284d43b80d714652673455da80929e",
+    "D04": "1426d6b88fcd7b499e864811e2f6521943f4411c357ec9c8c099ff41c9898b5f"
+  },
+  "matched_artifacts": 21,
+  "phase": "M1 offline validation"
+}
