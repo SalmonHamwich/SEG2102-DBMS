@@ -33,6 +33,22 @@ Compare the output with [M1 offline evidence](evidence/M1_OFFLINE.json) under th
 
 Follow the [setup and recovery procedure](docs/research/M1_SETUP.md) only on an isolated development host. The [initial provisioning record](evidence/M1_PROVISION_01.json) captures the first administrator denial. The [live validation report](evidence/M1_LIVE.json) contains the approved recovery, account checks, three complete passes and per-case identities. The first pass created four collections. The repeat and verification passes performed reader validation against the same collections. The evidence covers correctness and permissions. Formal performance evaluation remains pending.
 
+## M2 stored-sample checks
+
+The [selector](optimizer/selector.py) estimates range selectivity locally. A development threshold of 0.30 exercises both branches. No threshold has been calibrated. Replay the [recorded evidence](evidence/M2_VALIDATION.json) offline with the pinned environment. This command regenerates the fields in memory and checks the original M1 collection identities, all 72 sampled calibration estimates and 24 pairs of live observations. It performs no database operations.
+
+```sh
+.venv/bin/python -B tests/check_m2.py
+```
+
+For a fresh read-only correctness run, use the existing verified M1 deployment, private configuration and reader credential with the primary M1 inputs at `data/m1-primary`. Run from the repository root with access to Docker inspect and the local service. Do not rerun provisioning on an existing instance.
+
+```sh
+.venv/bin/python -B -m tests.check_m2_live --approved-environment seg2102-formal
+```
+
+Inspect `runs/m2/<run-id>/validation.json` and the exit status. The check revalidates every source and collection row and each index, then reads calibration cases only. It uses one reader and never performs a write probe. An independently provisioned copy has new UUIDs. Compare its collection hashes with its own M1 verification and expect identical ordered IDs, sample hashes and result identities on identical inputs. Run timestamps and initialization costs will vary. Keep the published evidence unchanged. The [methodology](docs/research/METHODOLOGY.md#m2-stored-sample-and-scan-selection) describes the API, fallback rules and limitations.
+
 ## Academic disclosure
 
-Member B directed the research and approved the scope and publication. Codex assisted with repository analysis, the configuration validator, dataset and workload generators, guarded database setup, authentication recovery, live validation, tests and documentation. Gemini and Antigravity independently reviewed the foundation and the M1 scientific and technical validation. Historical feasibility observations and the corresponding limitations are described in the methodology.
+Member B directed the research and approved the scope and publication. Codex assisted with repository analysis, the configuration validator, dataset and workload generators, guarded database setup, authentication recovery, live validation, tests and documentation. Codex also adapted the team’s prototype into the M2 selector and implemented and ran its correctness checks and evidence replay. Member B is responsible for reviewing the work and meeting course disclosure requirements. Gemini and Antigravity independently reviewed the foundation and the M1 scientific and technical validation. Historical feasibility observations and the corresponding limitations are described in the methodology.

@@ -8,7 +8,7 @@ Test whether an external scan selector can reduce suboptimal MongoDB scan choice
 
 The controlled matrix uses 100K and 1M documents with uniform or Zipf-distributed values. Each document has integer fields `_id`, `a` and `b`, with sequential IDs. Field `a` is a permutation in both distributions. Field `b` is a second permutation for uniform data and takes weighted draws with replacement for Zipf data. Retain the default ID index and the two ordinary single-field indexes. M1 uses seed 43 and Zipf exponent 1.0 with NumPy 2.5.5. Verify deterministic regeneration under the pinned NumPy version and record the generator and artifact hashes.
 
-The planned selector uses the following rule. For a supported half-open numeric range on either field or both, count matching rows in a fixed aligned random sample drawn without replacement. Estimate selectivity as matches divided by sample size. Force forward natural order only above the frozen threshold. Execute the original query over the full collection, delegating unsupported requests to MongoDB unchanged. Joint selectivity describes output volume. The marginal range on a single-field index can determine how many keys and documents must be examined.
+The implemented selector uses the following rule. For a supported half-open numeric range on either field or both, count matching rows in a fixed aligned random sample drawn without replacement. Estimate selectivity as matches divided by sample size. Force forward natural order only above the supplied threshold. Execute the original query over the full collection, delegating unsupported requests to MongoDB unchanged. Joint selectivity describes output volume. The marginal range on a single-field index can determine how many keys and documents must be examined.
 
 ## M1 offline generation and validation
 
@@ -34,6 +34,42 @@ The first grant failed during account creation. After controlled recovery the ve
 The first pass compared the generated inputs with the pinned source and inserted the corresponding aligned values. Each pass streamed every full document in ID order for typed equality and checked the exact index definitions. For each of the 72 calibration and 48 held-out filters, the validation query projected IDs and compared the count and canonical digest with scalar truth. All 120 matched on every pass. The repeat load and explicit verification retained the same collection UUIDs. UUIDs in the shared evidence are hashed for comparison.
 
 A separate reader check used one known full-document point query per collection with four access strategies. All 16 returned the expected document. Each corresponding diagnostic explain succeeded. All four safe reader update probes were denied. The same development host and cache state can affect later runs. These checks provide no latency measurements. [Live evidence](../../evidence/M1_LIVE.json)
+
+## M2 stored sample and scan selection
+
+### From verified rows to a decision
+
+1. [`prepare_sample`](../../optimizer/sample_source.py) checks the accepted M1 manifest hash and regenerates the two columns. It compares every typed JSONL row and its file digest, verifies the live indexes and streams all documents by ascending ID for exact typed equality. It checks the collection UUID before and after that pass. The binding combines the dataset ID, population, manifest digest, database and collection name, and SHA-256 of the lowercase hexadecimal UUID in ASCII. Retain the same collection handle for execution.
+2. [`Sample`](../../optimizer/selector.py) restarts NumPy’s default generator with sample seed 123. It draws 1,000 distinct positions uniformly without replacement from 0 through N−1. IDs are sequential, so a single position identifies the entire row. Gather both fields at those positions, preserving the draw order in three immutable little-endian int32 arrays. The arrays include every field in the M1 schema. Record ordered IDs and SHA-256 over ASCII `_id,a,b` decimal triples, comma-separated with LF after each row and no header. Equal-sized datasets share positions and field a by design. Distinct dataset bindings and row hashes distinguish them.
+3. `choose_hint(sample, query, threshold, options)` accepts plain dictionaries of the form `{"a": {"$gte": L, "$lt": U}}`, the analogous b range or both keys together. Bounds are signed BSON-range Python integers or finite floats. For each sampled row i, let Iᵢ equal one when every supplied range contains its field value, and zero otherwise. Intersect the range masks by position. The estimated fraction is **ŝ = m/n**, where **m = Σ Iᵢ** and n is sample size. This preserves correlations and repeated values. No marginal independence assumption, full-data truth or database call enters selection.
+4. `cursor, decision = sample.find(query, threshold, options=options)` applies `{"$natural": 1}` only if **ŝ > τ**. A tie or smaller estimate delegates without a hint. The threshold is a required number in [0, 1]. Consume the returned cursor to obtain the original filter’s full-collection results. A decision records action, matches and estimate. Unsupported shapes or any nonempty caller options go directly to `find` with null matches and estimate. Native delegation preserves a caller hint. Supply all query options up front, including sort, limit, skip and projection. Adding options to a returned cursor bypasses eligibility checking. Unsorted result order can vary with the access path.
+
+The managed query controls are batch size 1,000 and server maxTimeMS 30,000. Pass caller controls inside `options` for unchanged fallback. For a shape-only fallback the validation harness sets the same limits on the returned cursor as on the reference. M1 supplies the socket timeout. An overall client deadline and explicit server-timeout tests remain runner work. A read role does not secure local artifacts.
+
+### Initialization and limits
+
+Verification includes regeneration, source parsing, live reads in indexed ID order and index and identity checks. It visits N rows and uses O(N) client working storage for reconstructed columns. Server index work and I/O are additional. The separate monotonic sample timer covers input checks, NumPy choice, uniqueness, gathering, array construction and hashing from verified columns. Gathering and hashing take O(n) work for this fixed schema. NumPy’s sampling workspace depends on its implementation and sampling fraction. Online selection uses O(kn) work for k ≤ 2 predicates and O(n) temporary storage. Reuse the stored sample until the dataset changes. Later writes can make it stale even with unchanged UUID. Reverify and rebuild after any change.
+
+| Dataset | Verification (ms) | Sample initialization (ms) | Array payload (bytes) | Distinct sampled b |
+|---|---:|---:|---:|---:|
+| D01 | 289.209 | 4.569 | 12,000 | 1,000 |
+| D02 | 3,270.207 | 0.736 | 12,000 | 1,000 |
+| D03 | 277.089 | 0.562 | 12,000 | 616 |
+| D04 | 3,524.097 | 1.416 | 12,000 | 694 |
+
+These are single initialization observations in dataset order, with no warm-up correction. Payload is the sum of three array byte counts, excluding Python objects, transient masks and process memory. Initialization is paid once per sample. For Q requests sharing a sample, the construction contribution per request is initialization time divided by Q. Report verification separately. Sizes 100 and 10,000 have offline construction tests only.
+
+### Development correctness
+
+[Live validation](../../tests/check_m2_live.py) used the scoped reader on MongoDB 9.0.8. All four sample replays matched. Scalar sample counts agreed with vector masks for all 72 calibration filters. At the development-only threshold 0.30, 40 estimates selected natural and 32 delegated. The live subset was fixed in the checker. Per dataset C01 and C12 delegated, while C08 and C15 requested forward natural. A C13 filter wrapped in `$and` exercised shape fallback. A second C13 request retained the caller’s a_1 hint, sort, projection, skip and limit. Compare its five projected rows in order against the positions of a values 2 through 6 in the permutation.
+
+All 24 pairs of ordinary reads agreed with each other and independent truth by count and canonical sorted-ID hash. The 16 supported pairs and four shape fallbacks consumed full documents. Only the four caller-option pairs used projection. The command listener recorded the requested hints and filters. A command alone cannot establish the physical plan chosen for native execution. [Offline replay](../../tests/check_m2.py) reconstructs calibration cuts, checks the recorded M1 UUID digests and regenerates sample and result identities independently of the selector. See the [M2 evidence](../../evidence/M2_VALIDATION.json).
+
+The sample introduces estimation error near any threshold. Conjunctions with similar joint fractions may have different single-index marginal costs, document fetches and cache effects. The rule models none of these separately. Development reads may warm both data and plan caches. No cache flush, threshold fitting, held-out selector execution or query latency comparison took place in M2.
+
+### Research contribution
+
+The team adapted its own feasibility implementation. Workbook review #4 motivated reusable random samples, #10 motivated a lightweight rule with accountable overhead, and #14 motivated choosing an access path from estimated query characteristics. The team independently implemented the aligned range count, fixed pre-execution decision and exact identity checks for this MongoDB design. The method does not implement distinct-cardinality estimation, learned or adaptive joins, vector search or mid-query switching. These are design links from secondary reviews. Verify specific paper claims against the originals before assessed citation. No performance or novelty claim follows from correctness.
 
 ## Evaluation design
 
