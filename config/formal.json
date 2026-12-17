@@ -1,0 +1,24 @@
+{
+  "dataset_ids": [
+    "D01",
+    "D02",
+    "D03",
+    "D04"
+  ],
+  "mongodb_version": "9.0.8",
+  "database": null,
+  "port": null,
+  "data_seed": 43,
+  "zipf_exponent": 1,
+  "sample_size": 1000,
+  "sample_seed": 123,
+  "batch_size": 1000,
+  "server_max_time_ms": 30000,
+  "client_deadline_seconds": 60,
+  "warmups": 2,
+  "measured_repeats": null,
+  "p95_aggregation": null,
+  "order_seed": 42,
+  "plan_cache_policy": "retain_across_cases_and_phases",
+  "data_cache_policy": "ordinary_warm_no_explicit_flush"
+}
