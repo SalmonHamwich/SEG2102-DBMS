@@ -59,6 +59,16 @@ The [runner guide](docs/research/M3_RUNNER.md) covers the development checks and
 
 The [M3 evidence](evidence/M3_VALIDATION.json) covers a D01 calibration-only smoke run, a two-case development replay and D02 resource and timeout probes. Formal benchmarking awaits agreement on controls.
 
+## M4 offline analysis
+
+Rebuild the chart-ready CSV tables, JSON summary and Markdown report from the sanitized development evidence. Choose a fresh output name under `runs/m4/`.
+
+```sh
+.venv/bin/python -B -m tests.check_m4 --output public-replay
+```
+
+See the [analysis guide](docs/research/M4_ANALYSIS.md) for definitions, raw evidence checks, sensitivity controls and formal reporting requirements. The [M4 validation extract](evidence/M4_VALIDATION.json) records the development summaries and report digests. Formal performance results remain pending.
+
 ## Academic disclosure
 
-Member B directed the research and approved the scope and publication. Codex assisted with repository analysis, the configuration validator, dataset and workload generators, guarded database setup, authentication recovery, live validation, tests and documentation. Codex also adapted the team’s prototype into the M2 selector and implemented and ran its correctness checks and evidence replay. Codex assisted with the M3 calibration and execution framework, development probes, tests and evidence checks. Member B is responsible for reviewing the work and meeting course disclosure requirements. Gemini and Antigravity independently reviewed the foundation and the M1 and M2 scientific and technical validation. Historical feasibility observations and the corresponding limitations are described in the methodology.
+Member B directed the research and approved the scope and publication. Codex assisted with repository analysis, the configuration validator, dataset and workload generators, guarded database setup, authentication recovery, live validation, tests and documentation. Codex also adapted the team’s prototype into the M2 selector and implemented and ran its correctness checks and evidence replay. Codex assisted with the M3 calibration and execution framework, development probes, tests and evidence checks. Codex also implemented and tested the M4 analysis, reporting and sensitivity interfaces. Member B is responsible for reviewing the work and meeting course disclosure requirements. Gemini and Antigravity independently reviewed the foundation and the M1, M2 and M3 scientific and technical validation. Historical feasibility observations and the corresponding limitations are described in the methodology.
