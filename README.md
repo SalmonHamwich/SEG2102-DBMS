@@ -35,7 +35,7 @@ Follow the [setup and recovery procedure](docs/research/M1_SETUP.md) only on an 
 
 ## M2 stored-sample checks
 
-The [selector](optimizer/selector.py) estimates range selectivity locally. A development threshold of 0.30 exercises both branches. No threshold has been calibrated. Replay the [recorded evidence](evidence/M2_VALIDATION.json) offline with the pinned environment. This command regenerates the fields in memory and checks the original M1 collection identities, all 72 sampled calibration estimates and 24 pairs of live observations. It performs no database operations.
+The [selector](optimizer/selector.py) estimates range selectivity locally. A development threshold of 0.30 exercises both branches. Formal thresholds await an agreed benchmark protocol. Replay the [recorded evidence](evidence/M2_VALIDATION.json) offline with the pinned environment. This command regenerates the fields in memory and checks the original M1 collection identities, all 72 sampled calibration estimates and 24 pairs of live observations. It performs no database operations.
 
 ```sh
 .venv/bin/python -B tests/check_m2.py
@@ -49,6 +49,16 @@ For a fresh read-only correctness run, use the existing verified M1 deployment, 
 
 Inspect `runs/m2/<run-id>/validation.json` and the exit status. The check revalidates every source and collection row and each index, then reads calibration cases only. It uses one reader and never performs a write probe. An independently provisioned copy has new UUIDs. Compare its collection hashes with its own M1 verification and expect identical ordered IDs, sample hashes and result identities on identical inputs. Run timestamps and initialization costs will vary. Keep the published evidence unchanged. The [methodology](docs/research/METHODOLOGY.md#m2-stored-sample-and-scan-selection) describes the API, fallback rules and limitations.
 
+## M3 calibration and benchmark runner
+
+The [runner guide](docs/research/M3_RUNNER.md) covers the development checks and the separate calibration and evaluation interfaces. To replay the recorded development evidence offline, run the following from the repository root.
+
+```sh
+.venv/bin/python -B tests/check_m3.py
+```
+
+The [M3 evidence](evidence/M3_VALIDATION.json) covers a D01 calibration-only smoke run, a two-case development replay and D02 resource and timeout probes. Formal benchmarking awaits agreement on controls.
+
 ## Academic disclosure
 
-Member B directed the research and approved the scope and publication. Codex assisted with repository analysis, the configuration validator, dataset and workload generators, guarded database setup, authentication recovery, live validation, tests and documentation. Codex also adapted the team’s prototype into the M2 selector and implemented and ran its correctness checks and evidence replay. Member B is responsible for reviewing the work and meeting course disclosure requirements. Gemini and Antigravity independently reviewed the foundation and the M1 scientific and technical validation. Historical feasibility observations and the corresponding limitations are described in the methodology.
+Member B directed the research and approved the scope and publication. Codex assisted with repository analysis, the configuration validator, dataset and workload generators, guarded database setup, authentication recovery, live validation, tests and documentation. Codex also adapted the team’s prototype into the M2 selector and implemented and ran its correctness checks and evidence replay. Codex assisted with the M3 calibration and execution framework, development probes, tests and evidence checks. Member B is responsible for reviewing the work and meeting course disclosure requirements. Gemini and Antigravity independently reviewed the foundation and the M1 and M2 scientific and technical validation. Historical feasibility observations and the corresponding limitations are described in the methodology.

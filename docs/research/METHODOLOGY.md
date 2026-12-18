@@ -44,7 +44,7 @@ A separate reader check used one known full-document point query per collection 
 3. `choose_hint(sample, query, threshold, options)` accepts plain dictionaries of the form `{"a": {"$gte": L, "$lt": U}}`, the analogous b range or both keys together. Bounds are signed BSON-range Python integers or finite floats. For each sampled row i, let Iᵢ equal one when every supplied range contains its field value, and zero otherwise. Intersect the range masks by position. The estimated fraction is **ŝ = m/n**, where **m = Σ Iᵢ** and n is sample size. This preserves correlations and repeated values. No marginal independence assumption, full-data truth or database call enters selection.
 4. `cursor, decision = sample.find(query, threshold, options=options)` applies `{"$natural": 1}` only if **ŝ > τ**. A tie or smaller estimate delegates without a hint. The threshold is a required number in [0, 1]. Consume the returned cursor to obtain the original filter’s full-collection results. A decision records action, matches and estimate. Unsupported shapes or any nonempty caller options go directly to `find` with null matches and estimate. Native delegation preserves a caller hint. Supply all query options up front, including sort, limit, skip and projection. Adding options to a returned cursor bypasses eligibility checking. Unsorted result order can vary with the access path.
 
-The managed query controls are batch size 1,000 and server maxTimeMS 30,000. Pass caller controls inside `options` for unchanged fallback. For a shape-only fallback the validation harness sets the same limits on the returned cursor as on the reference. M1 supplies the socket timeout. An overall client deadline and explicit server-timeout tests remain runner work. A read role does not secure local artifacts.
+The managed query controls are batch size 1,000 and server maxTimeMS 30,000. Pass caller controls inside `options` for unchanged fallback. For a shape-only fallback the validation harness sets the same limits on the returned cursor as on the reference. M1 supplies the socket timeout. M3 adds an overall client deadline and explicit server-timeout tests in the runner. A read role does not secure local artifacts.
 
 ### Initialization and limits
 
@@ -82,3 +82,23 @@ Measure consistent full cursor consumption and record end-to-end, query-only and
 The design draws on workbook reviews of Tao et al. (#2) for forced-scan comparisons, Mahin et al. (#4) for stored sampling, Zhang et al. (#10) and Kumar et al. (#14) for lightweight access-path choice, Ivanov (#11) for diagnostics, and Silva and Andrade (#16) for empirical crossover motivation. Lehmann et al. (#17) and Taipalus (#20) inform end-to-end timing and reproducible disclosure. Verify original publications before citing specific findings.
 
 A historical feasibility run used a separate seed-42 100K uniform dataset and five measured repetitions. The recorded mean relative end-to-end reduction across 12 held-out cases was 16.00%, with exact result identity across 560 measured calibration and evaluation executions combined. One held-out case slowed by 5.31%. The archived snapshot is retained locally. These figures are preliminary and describe only that run. The public validation record covers the offline foundation and can be reproduced using the repository files and commands in the [README](../../README.md).
+
+## M3 offline calibration and execution
+
+The [runner guide](M3_RUNNER.md) describes the implemented phase controls, timing boundaries, inputs and outputs. For a dataset, let Nᵢ and Sᵢ be the medians of fully consumed native and forced natural cursor times for calibration case i. Let Hᵢ(t) be the median local selector time at threshold t, including eligibility, sample estimation and the decision. Use measured repetitions only. For t in 0.10, 0.20, …, 1.00, set Bᵢ(t) to Sᵢ when mᵢ/n > t and Nᵢ otherwise. Compute
+
+```text
+predicted_ratio(t) = (1/18) × Σᵢ (Hᵢ(t) + Bᵢ(t)) / Nᵢ
+```
+
+Minimize this equal-case mean using exact rational arithmetic. An exact tie selects the larger threshold. The forced index runs provide comparisons for later analysis. The binary rule can choose only natural or delegation. Using ten local overhead measurements per case per repetition avoids repeating the entire database workload for each candidate. The sum of medians is a prediction. A measured policy call selects its strategy online and includes the entire cursor read in the same end-to-end interval.
+
+The team adapted the scheduling, client timer and scoring logic from its feasibility work. Workbook reviews #2 and #11 motivate the controlled candidate set and separate diagnostics. Reviews #4, #10 and #14 inform stored sampling, overhead and access-path choice. Review #16 motivates testing empirical crossover, while #17 and #20 inform end-to-end measurement and reproducibility. The scoring and freeze procedure is the team's implementation. Verify original publications before making specific literature claims.
+
+### Development observations
+
+The [development evidence](../../evidence/M3_VALIDATION.json) covers MongoDB 9.0.8 on the existing reader-only connection. D01 produced 120 correct baseline reads and 360 local selector observations with one warm-up and one measured observation per combination. The smoke run chose 0.50. Scores at 0.40 and 0.50 differed by less than one millionth in mean ratio. With a single measured observation, small variations in overhead can determine the winner. The D01 C01/C15 replay verified 22 further read identities including both actual policies. Both policies delegated on C01 and requested natural on C15. Separate diagnostics returned matching counts for all 71 case-strategy pairs across the two phases.
+
+On D02 C16 a 1 ms server limit produced code 50. A 50 ms client deadline interrupted another call, with about 58.9 ms elapsed including exception handling. A subsequent complete 900,000-document read matched ground truth. The client process peak reached 369.55 MiB at materialization and 379.56 MiB after hashing. These are process high-water marks, including prior activity. Both D02 C01 fallback probes returned the expected 100,000 identities.
+
+Development verification, timeout probes, warm-ups and explains may warm both caches. The single-repetition scores and calibration-only replay serve framework validation. Formal per-dataset thresholds, held-out latency, strategy comparisons and sensitivity results remain open.
