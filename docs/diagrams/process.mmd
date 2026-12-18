@@ -1,0 +1,15 @@
+flowchart TB
+    A["Generate aligned uniform and Zipf rows<br/>Verify typed documents and indexes"] --> B["Fix disjoint C and E filters<br/>Compute scalar truth and check ID hashes"]
+    B --> C["Draw and bind 1,000 complete rows<br/>Seed 123, without replacement"]
+    C --> D["Measure C01–C18 baselines<br/>and local selector costs"]
+    D --> E["Score ten thresholds per dataset<br/>Minimize mean predicted / native latency"]
+    E --> F["Freeze threshold, sample and evidence<br/>Verify digest and recompute scores"]
+    F --> G{"Confirmed formal run?"}
+    G -->|Verified formal freeze| H["Measure E01–E12 once frozen<br/>Baselines, policy and 0.30 transfer"]
+    G -->|Development| I["Replay C01 and C15 only"]
+    H --> J["Validate schedule, times, counts and ID hashes<br/>Retain failures and incomplete runs"]
+    I --> J
+    J --> K["Report latency, accuracy, overhead<br/>and regressions for complete runs"]
+    J -->|Validated primary evaluation| L["D02 and D04 sensitivity<br/>Offline grid and separately approved timing"]
+    L --> K
+    K --> M["Interpret access work, uncertainty<br/>and limits within each study phase"]
