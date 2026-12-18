@@ -1,0 +1,30 @@
+M0 offline validation
+Platform: Darwin arm64
+Project files copied into a temporary directory with no internal research files.
+Used the existing isolated environment with the published dependency pins.
+
+$ .venv/bin/python --version
+Python 3.14.7
+Exit: 0
+
+$ .venv/bin/python -B -m pip --disable-pip-version-check --no-cache-dir check
+No broken requirements found.
+Exit: 0
+
+$ .venv/bin/python -B -m optimizer.config config/formal.json
+Offline configuration validation passed.
+Exit: 0
+
+$ .venv/bin/python -B -m unittest discover -s tests -v
+test_bad_values (test_config.ConfigTests.test_bad_values) ... ok
+test_cli_redacts_invalid_values_and_unknown_keys (test_config.ConfigTests.test_cli_redacts_invalid_values_and_unknown_keys) ... ok
+test_configurable_measurement_policy (test_config.ConfigTests.test_configurable_measurement_policy) ... ok
+test_draft (test_config.ConfigTests.test_draft) ... ok
+test_invalid_json_and_duplicate_keys (test_config.ConfigTests.test_invalid_json_and_duplicate_keys) ... ok
+test_isolated_target (test_config.ConfigTests.test_isolated_target) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.054s
+
+OK
+Exit: 0

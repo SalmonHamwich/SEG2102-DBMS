@@ -1,0 +1,32 @@
+{
+  "anonymous_admin_denial_code": 13,
+  "available_volume_KiB": 437519088,
+  "checks": {
+    "bootstrap": 1,
+    "credentials": 0,
+    "launch": 0,
+    "preflight": 0,
+    "tests": 0
+  },
+  "container": "seg2102-formal",
+  "database": "seg2102_formal",
+  "datasets_loaded": 0,
+  "first_user_error_code": 13,
+  "host": "127.0.0.1",
+  "image": "mongo:9.0.8",
+  "limits_units": [
+    "NanoCPUs",
+    "memory_bytes"
+  ],
+  "live_cases_checked": 0,
+  "offline_input_sha256": "57c97ae7f71c9fa8b4b44dad33c4b344bcc84592abc2d931291f854bd456356e",
+  "phase": "M1 development environment",
+  "port": 27020,
+  "runtime_checks": [
+    "2000000000",
+    "4294967296"
+  ],
+  "status": "First administrator creation denied",
+  "verified_server_version": null,
+  "volume": "seg2102-formal-data"
+}

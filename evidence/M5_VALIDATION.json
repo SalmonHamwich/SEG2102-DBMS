@@ -1,0 +1,174 @@
+{
+  "analysis": {
+    "__init__.py": "b2269b5c56d7b6d1cde6113cfbe228590650d84298198f655a4eb93129a3040c",
+    "evidence.py": "f4a618018bb67737b31b6bc959aa3928c19860f03d884d485018658d95846789",
+    "metrics.py": "16a0a27daaaaf42bbcf89cd43fe9d7ab103ece39fff1433c6a7d8f3c33d843d2",
+    "report.py": "844797b1a2bde43b9e15146937468deb0b8caecfc68b97707c942b28063a51dd",
+    "sensitivity.py": "af29ee36126af3e628639033d2577a9d9ada887d3dd56f3ff9f2616fd71c7f03"
+  },
+  "base": "1388c9381b5fd1ba02520414d84f5dd6e1706315",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "tests.check_m5_live",
+    "--approved-environment",
+    "seg2102-m5"
+  ],
+  "config": {
+    "batch_size": 1000,
+    "client_deadline_seconds": 60,
+    "data_cache_policy": "ordinary_warm_no_explicit_flush",
+    "data_seed": 43,
+    "database": "seg2102_m5",
+    "dataset_ids": [
+      "D01",
+      "D03"
+    ],
+    "measured_repeats": 1,
+    "mongodb_version": "9.0.8",
+    "order_seed": 42,
+    "p95_aggregation": null,
+    "plan_cache_policy": "retain_across_cases_and_phases",
+    "port": 27021,
+    "sample_seed": 123,
+    "sample_size": 1000,
+    "server_max_time_ms": 30000,
+    "warmups": 1,
+    "zipf_exponent": 1
+  },
+  "dirty": true,
+  "environment": {
+    "arch": "arm64",
+    "container": "seg2102-m5",
+    "container_sha256": "8c05e3cba9ab2b64595d16033bfc073a579028ba3066f7f454e2539a3b4c575d",
+    "cpus": 2.0,
+    "engine": "unknown",
+    "host_cpus": 10,
+    "host_ram": 25769803776,
+    "image": "sha256:f3ab7aaf2a3e69494655e418eb450569a0bb6a1a913c3dc624245a0000bfaf4b",
+    "memory_bytes": 4294967296,
+    "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "role": "read",
+    "runtime": {
+      "dnspython": "2.9.2",
+      "numpy": "2.5.5",
+      "pymongo": "4.20.2",
+      "python": "3.14.7"
+    },
+    "server": {
+      "bits": 64,
+      "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665",
+      "modules": [],
+      "version": "9.0.8"
+    }
+  },
+  "exit": 0,
+  "finished": "2026-12-18T08:00:16.608440+00:00",
+  "formal_freeze_rejected": true,
+  "harness": {
+    "check_m5_live.py": "632de50e2e1f08a7ddfcd419ff08ce95338e61eeaec2ea2e4c1238bedf3fe9dc",
+    "m5_fixture.py": "b07b8d47661c4515f0f0de5dfa2b0554fce13024f3d6f804f98152bbe33110ec"
+  },
+  "inputs": {
+    "D01": "ece1204e8eeda268340cd73015af59da65aac16740932935db00bf6ab84de874",
+    "D03": "e9600360adb634dba30ae4a45c25ce2349284d43b80d714652673455da80929e"
+  },
+  "manifest_sha256": "b691a37d8926524591984d202deb18add423ff12aeb1f0d3b83a86cb1bcb471c",
+  "mode": "development",
+  "results": [
+    {
+      "calibration": {
+        "measured": 60,
+        "passed": 120,
+        "total": 120
+      },
+      "collection": "uniform_100000",
+      "dataset": "D01",
+      "freeze_sha256": "e281da7477b3aa9fdac1d2843e121d1383504a853d06621147d0d8825a3cac4f",
+      "initialization_ns": 410709,
+      "metrics": 11,
+      "plans": 71,
+      "replay": {
+        "measured": 11,
+        "passed": 22,
+        "total": 22
+      },
+      "report_sha256": "d00c3f9beb4bb1f99d41069f3ee6ba53b39a9f991aa608642ef4138365f81703",
+      "rows": 100000,
+      "sample_bytes": 12000,
+      "sample_rows_sha256": "1d13dc9b84cb8bc605d19d48edb9477a858342a387cb24e53de4bb9f66cdf2f2",
+      "threshold": 0.5,
+      "verification_ns": 145133333
+    },
+    {
+      "calibration": {
+        "measured": 60,
+        "passed": 120,
+        "total": 120
+      },
+      "collection": "zipf_100000",
+      "dataset": "D03",
+      "freeze_sha256": "03fadb8bd5d40589729ea3522494d42b369e50b8948e789cb7612afddc48915a",
+      "initialization_ns": 634125,
+      "metrics": 9,
+      "plans": 69,
+      "replay": {
+        "measured": 9,
+        "passed": 18,
+        "total": 18
+      },
+      "report_sha256": "17a91222ba0658e4e4446b66e922eaa2355d4ec5898ff4679425f9e19c467067",
+      "rows": 100000,
+      "sample_bytes": 12000,
+      "sample_rows_sha256": "f9665e6f4b2e14de8ca979261c0c9cbfab1466a4163994548915920ddb9cd0a2",
+      "threshold": 0.3,
+      "verification_ns": 134821125
+    }
+  ],
+  "run_id": "integration-2cd4c12c90d2444895c0cc944a6fbe10",
+  "scope": "Development only. C01-C18 smoke and C01/C15 replay. One measured repetition.",
+  "setup": {
+    "bootstrap_created": true,
+    "bootstrap_removed": true,
+    "command": [
+      "--create-fixtures",
+      "seg2102-m5"
+    ],
+    "container_sha256": "8c05e3cba9ab2b64595d16033bfc073a579028ba3066f7f454e2539a3b4c575d",
+    "created": [
+      "uniform_100000",
+      "zipf_100000"
+    ],
+    "exit": 0,
+    "finished": "2026-12-18T07:59:00.234743+00:00",
+    "inputs": {
+      "D01": "ece1204e8eeda268340cd73015af59da65aac16740932935db00bf6ab84de874",
+      "D03": "e9600360adb634dba30ae4a45c25ce2349284d43b80d714652673455da80929e"
+    },
+    "mode": "development",
+    "reader_denial_code": 13,
+    "revoked_login_code": 18,
+    "source_sha256": "b07b8d47661c4515f0f0de5dfa2b0554fce13024f3d6f804f98152bbe33110ec",
+    "started": "2026-12-18T07:58:58.347593+00:00"
+  },
+  "setup_sha256": "72427d68ec580d1cfd52f4d49a3f22b6f4c2b907010c704b9a5e28bc5d20424e",
+  "sources": {
+    "config/formal.json": "640f761a125ef1914f70ee5cd2c57c79134c5a6e3c53e8815985801855cc9eab",
+    "evidence/M1_OFFLINE.json": "57c97ae7f71c9fa8b4b44dad33c4b344bcc84592abc2d931291f854bd456356e",
+    "optimizer/__init__.py": "1eb2de7460e1296b72578da77f0a7092b61cbb817203339ceebd164c3649ad4d",
+    "optimizer/bootstrap.py": "3d907ae23be8baca92e64dee0bdde6170cde32eb1ce83678e2f1b8f4474ce5d2",
+    "optimizer/calibration.py": "c515400661c1e0012c726dc5e597ffb7b02b196980b0aef468fc50c4fe35286a",
+    "optimizer/config.py": "0e3f3b4d734e187fe9f994887f97e6be5058e4d08e27b826014e8be618f9ec1c",
+    "optimizer/datasets.py": "fa7e103d224976b4e0e1b19ecf27def8497dbfbf5f85b8ec211a4be594353ce2",
+    "optimizer/execution.py": "22461ae70895b8beebe73cafe2f41a8c9d4405d1ac24e6ee35c966c34c39bf2f",
+    "optimizer/runner.py": "70d486452dea27b5a4617f2372f298b52d850e3da4b630dccc814cc76b8f704f",
+    "optimizer/sample_source.py": "edf876d94c57b9e757898dd27e30344fa8fcc9ae6b759f60f4294ba32de0ea16",
+    "optimizer/selector.py": "be0c770111d35dcf51d389f0192f0d565d3310a0db2c85160b61da28b52341d4",
+    "optimizer/setup.py": "ab8dd5e7cc73f8dc978cc2926507fdb27f61ae8929d57bb0cc65b86ec020db0f",
+    "optimizer/workloads.py": "c7689cf2a25d9387f0fd116afb2a7149c4d6db4ba2e1b39817a9f32ee82e9f37",
+    "requirements.txt": "6da9caf812d420432c53e141500f84bc043d1ae4803022a8d2fb2903ebf622d9"
+  },
+  "started": "2026-12-18T07:59:58.662111+00:00",
+  "verified_files": 176
+}
