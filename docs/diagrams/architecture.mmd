@@ -1,0 +1,13 @@
+flowchart TB
+    Q["Original find filter and caller options"] --> A{"Supported half-open ranges<br/>with no caller options?"}
+    A -->|Yes| B["Count aligned sample matches m<br/>Estimate fraction m / n"]
+    S[("Stored sample of verified rows")] --> B
+    B --> C{"Estimate strictly above<br/>dataset threshold?"}
+    T["Frozen threshold"] --> C
+    A -->|No| N["Delegate to MongoDB<br/>Preserve caller options and hints"]
+    C -->|No, including equality| N
+    C -->|Yes| F["Request forward natural scan<br/>with a natural-order hint"]
+    N --> E["MongoDB executes original filter<br/>against full collection"]
+    F --> E
+    E --> R["Consume cursor and return exact results"]
+    R --> V["Benchmark validation after timing<br/>Compare count and sorted-ID digest"]
