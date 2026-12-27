@@ -1,0 +1,13 @@
+Metric,D04-E06,D04-E05,D04-E09
+Actual Selectivity (%),34.13,2.00,8.80
+Estimated Selectivity (%),35.70,2.20,8.40
+Absolute Error (pp),1.57,0.20,0.40
+Threshold (%),10,10,10
+Selected Strategy,Natural,Native,Native
+Fastest Binary Strategy,Natural,Native,Natural
+Native Latency (ms),1331.25,55.87,1575.20
+Natural Latency (ms),626.19,244.09,285.27
+Proposed Latency (ms),655.28,70.89,1650.06
+Selection Overhead (ms),0.096,0.119,0.109
+Reduction (%),50.78,-26.90,-4.75
+Serious Regression,No,Yes,No
