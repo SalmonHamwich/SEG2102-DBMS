@@ -1,4 +1,13 @@
 """Read-only initialization for the static M1 collections."""
+"""Verifies the dataset and prepares the sample source """
+"""
+Before constructing the sample, our program verifies:
+- The dataset matches the approved specification.
+- The dataset manifest and hashes are correct.
+- The MongoDB collection contains the expected documents.
+- The expected indexes exist.
+- The sample is associated with the correct collection.
+"""
 from hashlib import sha256
 import json
 from time import perf_counter_ns

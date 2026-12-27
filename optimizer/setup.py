@@ -103,7 +103,7 @@ def check_indexes(indexes):
                 "unexpected index definition")
     require({i["name"] for i in indexes} == set(INDEXES), "missing required index")
 
-
+# Load documents and create indexes in MongoDB
 def create_collection(writer, name, a, b, batch_size):
     coll = writer.create_collection(name)
     batch = []
@@ -117,7 +117,7 @@ def create_collection(writer, name, a, b, batch_size):
     for field in ("a", "b"):
         coll.create_index([(field, 1)], name=field + "_1")
 
-
+# Verify loaded contents, indexes and query results
 def verify_collection(reader, name, a, b, config, folder, observed=None):
     info, = reader.list_collections(filter={"name": name})
     require(info["type"] == "collection" and not info["options"], "unexpected collection")

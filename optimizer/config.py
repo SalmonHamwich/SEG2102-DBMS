@@ -1,4 +1,5 @@
 """Validate the research configuration offline. Null fields await approval."""
+"""Configuration parameters"""
 import argparse
 import json
 import re

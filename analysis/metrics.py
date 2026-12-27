@@ -14,7 +14,7 @@ def percentile(values, method):
             and all(type(v) is int and v > 0 for v in values), "invalid percentile definition")
     return float(np.percentile(values, 95, method=method))
 
-
+# Median latency calculation
 def distribution(values, method=None):
     require(values and all(type(v) is int and v > 0 for v in values), "invalid positive duration")
     mid = median(values)
@@ -150,7 +150,7 @@ def breakdown(rows, records, pooled_method=None):
         output.append(result)
     return output
 
-
+# Threshold transfer comparison
 def transfers(rows):
     by_key = {(r["case"],r["strategy"]):r for r in rows}
     for row in rows:

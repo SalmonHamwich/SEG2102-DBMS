@@ -1,8 +1,10 @@
 """Single-client execution and separate diagnostics for the M3 runner."""
+"""Executes the actual MongoDB query"""
+"""Query execution, timing, timeout protection and result verification"""
 from contextlib import contextmanager
 import json
 import signal
-from time import perf_counter_ns as clock
+from time import perf_counter_ns as clock #high-resolution elapsed-time measurement in nanoseconds.
 
 from bson import json_util
 
@@ -50,7 +52,7 @@ def hint(choice):
         return {}
     return {"hint": {"$natural": 1} if choice == "natural" else choice}
 
-
+# Native, COLLSCAN and IXSCAN execution
 def execute(collection, query, sample, config, method, tenth=None, options=None):
     """The options argument is for fallback probes, never a scheduled baseline."""
     proposed = method in ("proposed", "transfer")
@@ -71,6 +73,7 @@ def execute(collection, query, sample, config, method, tenth=None, options=None)
         else:
             before_query = start
         kwargs.update(hint(choice))
+        # force collscan
         with collection.find(query, **kwargs) as cursor:
             docs = list(cursor)
             end = clock()
@@ -91,7 +94,7 @@ def observation(stream, row):
         stream.write(json.dumps(row, allow_nan=False) + "\n")
         stream.flush()
 
-
+# Latency recording and correctness validation
 def measure(root, collection, sample, config, cases, truth, estimates, schedule, tenth):
     with (root/"measurements.jsonl").open("x") as stream:
         for spec in schedule:

@@ -1,11 +1,14 @@
 """Build the fixed percentile workloads and compute scalar truth offline."""
 from hashlib import sha256
 
+# candidate threshold
 CALIBRATION = tuple(
     {field: (0, p) for field in fields}
     for p in (10, 20, 35, 50, 70, 90)
     for fields in ("a", "b", "ab")
 )
+# 12 held-out queries, each with a single field or both fields
+# joint selectivity alone may not be sufficient to determine the fastest access strategy.
 HELD_OUT = (
     {"a": (55, 57)}, {"a": (15, 50)}, {"a": (20, 80)}, {"a": (8, 98)},
     {"b": (55, 57)}, {"b": (15, 50)}, {"b": (20, 80)}, {"b": (8, 98)},
@@ -15,8 +18,9 @@ HELD_OUT = (
     {"a": (5, 90), "b": (5, 95)},
 )
 
-
+# identifies the numerical boundary corresponding to a target percentile
 def cut(ordered, percentile):
+    # tie effect
     n = len(ordered)
     if percentile == 0:
         return 0
@@ -36,7 +40,7 @@ def identity(ids):
         digest.update(f"{value}\n".encode("ascii"))
     return {"count": len(ordered), "sha256": digest.hexdigest()}
 
-
+# Compute exact expected results
 def scalar_truth(columns, query):
     n = len(columns["a"])
     bounds = {k: (v["$gte"], v["$lt"]) for k, v in query.items()}
@@ -55,7 +59,7 @@ def scalar_truth(columns, query):
         "marginal_fractions": {key: value / n for key, value in marginals.items()},
     }
 
-
+# Construct calibration and evaluation predicates
 def build_workloads(dataset_id, a, b):
     columns = {"a": a.tolist(), "b": b.tolist()}
     ordered = {"a": sorted(columns["a"]), "b": sorted(columns["b"])}
