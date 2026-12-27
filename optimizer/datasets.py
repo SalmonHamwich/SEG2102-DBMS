@@ -11,6 +11,7 @@ import numpy as np
 from .config import load_config
 from .workloads import build_workloads
 
+# dataset definition
 MATRIX = {
     "D01": (100_000, "uniform"), "D02": (1_000_000, "uniform"),
     "D03": (100_000, "zipf"), "D04": (1_000_000, "zipf"),
@@ -31,6 +32,8 @@ def check_environment(config):
     return {"python": platform.python_version(), **pins}
 
 
+# main dataset generation function
+# Generate the a and b arrays
 def make_fields(n, distribution, seed, exponent):
     """Adapted from the team's historical generator, restarting the RNG per dataset."""
     rng = np.random.default_rng(seed)
@@ -38,6 +41,7 @@ def make_fields(n, distribution, seed, exponent):
     if distribution == "uniform":
         b = rng.permutation(n)
     elif distribution == "zipf":
+        # Zipf distribution
         weights = 1.0 / np.power(np.arange(1, n + 1, dtype=np.float64), exponent)
         weights /= weights.sum()
         b = rng.choice(n, size=n, replace=True, p=weights)
@@ -45,7 +49,7 @@ def make_fields(n, distribution, seed, exponent):
         raise ValueError("unknown distribution")
     return a, b
 
-
+# Validate distributions and numerical domains
 def diagnostics(values, n, skewed=False):
     if (values.shape != (n,) or values.dtype.kind not in "iu"
             or values.min() < 0 or values.max() >= n):
@@ -62,7 +66,7 @@ def diagnostics(values, n, skewed=False):
             "mode": mode, "frequency": int(counts[mode]),
             "lowest_decile_count": int(counts[:n // 10].sum())}
 
-
+# load to json format
 def documents(a, b):
     for i, (x, y) in enumerate(zip(a, b, strict=True)):
         yield {"_id": i, "a": int(x), "b": int(y)}
@@ -102,7 +106,7 @@ def write_or_verify(path, chunks, create):
 def encoded(obj):
     return (json.dumps(obj, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
 
-
+# Write documents, workloads, hashes and manifests
 def materialize(root, config, *, create):
     runtime = check_environment(config)
     if create:
@@ -115,6 +119,9 @@ def materialize(root, config, *, create):
         if create:
             folder.mkdir()
         a, b = make_fields(n, distribution, config["data_seed"], config["zipf_exponent"])
+        # make same a value for DO1 and D03
+        # This allows us to investigate the effect of changing the distribution of b 
+        # while keeping a identical for each pair of equally sized datasets.
         if distribution == "uniform":
             uniforms[n] = a
         elif not np.array_equal(a, uniforms[n]):

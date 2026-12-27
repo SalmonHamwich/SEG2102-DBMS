@@ -1,4 +1,5 @@
 """Fixed aligned sample adapted from the team's feasibility selector."""
+"""Constructs the sample, estimates selectivity and selects the execution strategy"""
 from dataclasses import dataclass, field
 from hashlib import sha256
 import math
@@ -48,6 +49,7 @@ class Sample:
             if (type(column) is not np.ndarray or column.shape != (n,)
                     or column.dtype.kind not in "iu"):
                 raise ValueError("expected aligned integer columns")
+        # select 1000 sampple
         positions = np.random.default_rng(seed).choice(n, size, replace=False)
         if len(set(positions.tolist())) != size or positions.shape != (size,):
             raise ValueError("duplicate or missing sample IDs")
@@ -105,18 +107,18 @@ def eligible(query, options=None):
                 return False
     return True
 
-
+# Selectivity estimation
 def choose_hint(sample, query, threshold, options=None):
     """Pure selection, with no inspection of the database or full-data truth."""
     if type(threshold) not in (float, int) or not 0 <= threshold <= 1:
         raise ValueError("threshold must be in [0, 1]")
     if not eligible(query, options):
         return Decision("native", None, None)
-    mask = np.ones(len(sample.ids), dtype=bool)
+    mask = np.ones(len(sample.ids), dtype=bool) #initialize
     for name, bounds in query.items():
         # Widen for valid BSON int64 bounds outside the stored int32 domain.
         values = getattr(sample, name).astype(np.int64)
-        mask &= (values >= bounds["$gte"]) & (values < bounds["$lt"])
+        mask &= (values >= bounds["$gte"]) & (values < bounds["$lt"]) # get the query conditions
     matches = int(np.count_nonzero(mask))
-    estimate = matches / len(mask)
+    estimate = matches / len(mask) #calculate the selectivity estimate
     return Decision("natural" if estimate > threshold else "native", matches, estimate)

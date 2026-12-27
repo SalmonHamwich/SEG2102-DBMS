@@ -1,4 +1,5 @@
 """Balanced schedules, exact offline scoring and evidence-bound calibration."""
+"""Calculates and selects the threshold"""
 from collections import defaultdict
 from fractions import Fraction
 from hashlib import sha256
@@ -23,7 +24,7 @@ def save(path, data):
     with path.open("xb") as stream:
         stream.write(encoded(data))
 
-
+# Baseline strategy definitions
 def strategies(query, tenth=None):
     require(eligible(query), "unsupported benchmark predicate")
     methods = ["native", "natural"] + [field + "_1" for field in sorted(query)]
@@ -40,7 +41,7 @@ def rounds(config):
         for rep in range(1, count + 1):
             yield dict(warmup=warm, repetition=rep)
 
-
+# Warm-up and repetition scheduling
 def schedule(cases, config, tenth=None):
     rng = random.Random(config["order_seed"])
     keys = sorted(cases)

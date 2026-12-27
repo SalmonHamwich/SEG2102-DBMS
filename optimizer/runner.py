@@ -1,4 +1,5 @@
 """Run one gated, reader-only phase on the approved M1 development instance."""
+"""Coordinates the entire experimental workflow"""
 import argparse
 from contextlib import ExitStack
 from dataclasses import asdict
@@ -132,7 +133,7 @@ def probes(root, coll, sample, cfg, cases, truth):
                         require(decision.matches is None, "expected fallback")
                 row["after"] = memory()
 
-
+# Complete benchmarking workflow
 def run_phase(args, root, meta, reader, config, environment_info):
     key = args.dataset
     folder = ROOT/"data/m1-primary"/key
