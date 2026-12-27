@@ -32,7 +32,9 @@ The first command intentionally exercises both timeout mechanisms, then checks a
 
 Replay uses only C01 and C15. Each invocation creates `runs/m3/<UTC>-<uuid>/`. A failed or interrupted run must be retained. Check `manifest.json` for the outcome and `measurements.jsonl` for failed rows. Expect new run IDs, timings and freeze hashes. New timings can also select a different threshold.
 
-## Formal phase interface for future authorized use
+## Formal calibration and evaluation
+
+Formal calibration and held-out evaluation are complete for D01–D04. The commands below apply to separately authorized runs. [Formal results](../../evidence/formal/primary/summary.md)
 
 Formal runs require agreement on host and resources, cache state and preceding validation activity, repetitions, percentile method and workload controls. The public settings retain the provisional values. After agreement, place a separate copy of the complete configuration in `.private/m3/controls.json`. Use the approved M1 database and port, set a positive measured repetition count and specify `per_case` or `pooled_by_dataset_and_strategy` for p95 aggregation. Document the precise estimator separately. Keep the primary sample at 1,000 and seed 123. The supported cache policies retain plans and use ordinary warm data without flushing. Use the SHA-256 of the confirmed file bytes with `--confirmed-controls`. A digest detects changes. Human approval remains an external decision.
 

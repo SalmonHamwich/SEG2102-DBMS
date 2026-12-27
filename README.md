@@ -1,167 +1,237 @@
-# SEG2102 Research Project · MongoDB Scan Selection
+# SEG2102 Database Management Systems — MongoDB Scan Selection
 
-## Project Overview
+## Project overview
 
-An index can help MongoDB find a small result quickly. When a query matches a large share of a collection, reading many index entries and fetching the corresponding documents can take longer than scanning the collection directly.
+MongoDB uses indexes to find documents faster. However, when a query returns a large number of documents, using an index may be slower than scanning the whole collection. We tested whether a lightweight Python selector could reduce query latency while preserving exact results on stock MongoDB 9.0.8.
 
-This project evaluates whether a lightweight client-side policy can make better scan choices while preserving exact query results. The study varies dataset size, data distribution and query selectivity. It compares the policy with native MongoDB execution and forced access paths, measures the cost of making the decision and records cases where the policy slows execution. Its primary scope is range queries on static synthetic data in MongoDB 9.0.8.
+## Proposed method
 
-## Proposed Optimization Algorithm
+1. Draw 1,000 documents uniformly at random without replacement from each verified dataset. Store their aligned field values and reuse the sample across queries.
+2. For numeric `$gte`/`$lt` ranges on `a`, `b` or both, estimate the matching fraction as the share of sampled documents that satisfy every condition.
+3. If the estimated selectivity is higher than the calibrated threshold, the program forces a collection scan with `{"$natural": 1}`. Otherwise, MongoDB selects its own execution plan. Unsupported filters and requests with caller-supplied options also delegate, preserving the original filter and explicit options.
+4. Run the original query against the full collection. During benchmarking, check the count and SHA-256 of sorted document IDs against independent ground truth.
 
-Draw a random sample of **1,000 complete documents without replacement** and reuse it across queries. For a supported range predicate, estimate selectivity as the fraction of sampled documents that satisfy every condition. Calibrate a separate threshold for each dataset using only calibration cases and freeze it before evaluation.
+[Research methodology](docs/research/METHODOLOGY.md) · [Research process](docs/diagrams/process.mmd) · [System architecture](docs/diagrams/architecture.mmd)
 
-If the estimate **strictly exceeds** the threshold, request a forward collection scan with `{"$natural": 1}`. At or below the threshold, delegate to MongoDB. Unsupported predicates and requests with caller-supplied options also delegate, preserving their original arguments.
+## Experimental design
 
-The selector runs in the client and leaves the MongoDB engine unchanged. The sample determines the access path. MongoDB always executes the original filter against the full collection. Validation checks exact result membership using counts and SHA-256 digests of sorted document IDs. [Research methodology](docs/research/METHODOLOGY.md) · [System architecture](docs/diagrams/architecture.mmd)
+| Dataset | Documents | Field `a` | Field `b` |
+| --- | ---: | --- | --- |
+| D01 | 100,000 | Uniform | Uniform |
+| D02 | 1,000,000 | Uniform | Uniform |
+| D03 | 100,000 | Uniform | Zipf-skewed |
+| D04 | 1,000,000 | Uniform | Zipf-skewed |
 
-## Experimental Design
+Each document has integer fields `_id`, `a` and `b`. Each collection uses the default `_id_` index and ascending `a_1` and `b_1` indexes. The generation, sample and execution-order seeds are 43, 123 and 42. Zipf generation uses exponent 1.0.
 
-| Dataset | Documents | Distribution of field `b` |
-|---|---:|---|
-| D01 | 100,000 | Uniform |
-| D02 | 1,000,000 | Uniform |
-| D03 | 100,000 | Zipf-skewed |
-| D04 | 1,000,000 | Zipf-skewed |
+For each dataset, 18 calibration queries score thresholds from 0.10 to 1.00 in steps of 0.10 using baseline latencies and selector overhead. The lowest score wins, with exact ties favoring the higher threshold. The threshold is frozen before 12 separate held-out queries compare native execution, forced collection scans, applicable forced index scans, the calibrated policy and the fixed 0.30 policy from the feasibility pilot.
 
-All datasets use integer fields `_id`, `a` and `b`, with the default ID index and ascending single-field indexes `a_1` and `b_1`. Generation uses seed **43**. Field `a` is a uniform permutation in all four datasets. Field `b` is a second permutation in D01 and D02 and uses Zipf draws with exponent 1.0 in D03 and D04. The stored sample uses seed **123**.
+The formal benchmark used MongoDB 9.0.8 in Docker under Ubuntu on WSL 2. The experimenter reported 2 CPUs and 4 GiB for the container, one sequential client, ordinary warm data without a cache flush, two warm-ups and five measured repetitions. The implementation defaults are a batch size of 1,000, a 30-second server limit, and 60-second whole-operation and socket limits. The exact formal controls file remains unavailable for independent verification.
 
-Each dataset has **18 calibration queries** and **12 disjoint held-out evaluation queries**. Calibration scores thresholds from 0.10 through 1.00 in increments of 0.10 using measured baseline latencies and selector cost. The frozen policy is evaluated on held-out queries alongside native execution, forced natural scans, applicable index scans and the preliminary feasibility threshold of 0.30. If the calibrated threshold is also 0.30, both policy labels share the same observations.
+## Formal experimental results
 
-For D02 and D04, the offline sensitivity design varies sample size over 100, 1,000 and 10,000 and sample seed over 123, 124 and 125 while holding the threshold fixed. Timing sensitivity is a separate experiment. The dataset, workload and calibration design is fixed. Operational settings for formal timing still require confirmation. [Research process](docs/diagrams/process.mmd) · [Measurement and analysis definitions](docs/research/M4_ANALYSIS.md)
+| Dataset | Frozen threshold | Mean held-out latency reduction | Native p95 (ms) | Proposed p95 (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| D01 | 0.10 | 25.33% | 166.50 | 93.55 |
+| D02 | 0.10 | 35.29% | 2,156.67 | 1,078.12 |
+| D03 | 0.20 | 20.80% | 222.95 | 137.27 |
+| D04 | 0.10 | 30.55% | 3,657.08 | 1,761.34 |
 
-## Implementation Milestones
+Across the 48 held-out queries, our proposed method reduced the average end-to-end latency by **27.99%, giving each query equal weight.** The selector picked the fastest measured strategy in **41/48** cases when comparing native execution with forced collection scans, and **38/48** when applicable forced indexes were included.
 
-| Milestone | Description | Status |
-|---|---|---|
-| M0 | Research foundation and environment configuration | Completed |
-| M1 | Dataset generation and workload validation | Completed |
-| M2 | Stored-sample selectivity estimation and scan selection | Completed |
-| M3 | Offline threshold calibration and benchmark framework | Completed |
-| M4 | Experimental metrics and automated analysis | Completed |
-| M5 | End-to-end integration and reproducibility | Completed |
+All 32 collection-scan overrides were faster than native execution, with a mean reduction of 43.51% in that subset. Eight of the 16 delegated cases ran slower than the separately timed native baseline, including serious regressions on **D04-E01 (39.93% slower)** and **D04-E05 (26.90% slower)**. Forcing collection scans for every query increased mean relative latency on all four datasets. The calibrated and fixed 0.30 policies made identical decisions on all 48 held-out cases, so the experiment found no routing advantage from dataset-specific calibration.
 
-All six milestones received independent scientific and technical approval.
+The formal schedule included 3,472 ordinary reads, comprising 2,480 measured reads and 992 warm-ups. All 256 published held-out case–strategy summaries matched independent result counts and ID hashes. The p95 values above use NumPy's `linear` estimator over 60 measured reads per dataset and strategy. In the D02/D04 offline sensitivity grid, routing flips relative to applying the same threshold to true selectivity fell from 4 to 2 to 0 out of 72 comparisons as sample size increased from 100 to 1,000 to 10,000.
 
-## Preliminary Findings and Implementation Validation
+![Mean held-out latency reduction by dataset and strategy](report/figures/figure_01_performance.png)
 
-| Evidence scope | Verified observations |
-|---|---|
-| Historical gap test | Forced collection scans had lower median **server diagnostic execution times** than default execution in **9 of 18** cases on a 100,000-document uniform dataset. |
-| Preliminary feasibility | On a separate seed-42 uniform 100,000-document dataset, the equal-query mean end-to-end latency reduction versus native was **15.9963%** across 12 held-out cases. **All 560 measured result identities matched** across calibration and evaluation. E10 was **5.31% slower** with the proposed policy. [Methodology summary](docs/research/METHODOLOGY.md#47-summary) |
-| Implementation correctness | Two deterministic generations matched all **21** artifact hashes across four datasets totaling **2.2 million documents** per generation. All **120** dataset-qualified query workloads matched independent ground truth, and all 120 returned the expected result identities in each authenticated validation pass. Stored-sample and selector validation also passed. [Offline data](evidence/M1_OFFLINE.json) · [Live correctness](evidence/M1_LIVE.json) · [Selector validation](evidence/M2_VALIDATION.json) |
-| Development integration | The M5 rehearsal verified **280 full-document reads**, including warm-ups, and **140 diagnostic plans** across fresh uniform and Zipf 100,000-document fixtures. A clean copy containing only public release files passed **64 unit tests** and reproduced the published M2–M4 evidence. [Integration evidence](evidence/M5_VALIDATION.json) · [Benchmark development](evidence/M3_VALIDATION.json) · [Analysis replay](evidence/M4_VALIDATION.json) |
+[Formal results summary](evidence/formal/primary/summary.md) · [Formal evidence](evidence/formal/) · [Report tables](report/tables/) · [Calibration plot](report/figures/figure_04_threshold_calibration.png) · [P95 plot](report/figures/figure_02_p95_latency.png) · [Sensitivity plot](report/figures/figure_03_sample_sensitivity.png)
 
-The historical and feasibility results describe their own workloads and measurement procedures. The seed-43 validation establishes correctness and reproducibility. Performance across the four primary datasets remains to be measured in the formal benchmark.
+### Formal experiment provenance
 
-## Formal Benchmark Environment
+Member C identified `ddef396c23b092d765de3687df2650a594bff508` from the original source ZIP's archive comment for the 22 December 2026 runs. Repository inspection confirmed that this commit and the development reproduction revision have identical implementation, test, configuration and dependency files. All eight formal run IDs match the published CSVs and execution screenshots. The four reported calibration freeze digests match the values displayed in the calibration screenshots. [Calibration records](evidence/formal/calibration/calibration.csv) · [Evaluation records](evidence/formal/primary/cases.csv) · [Execution screenshots](docs/screenshots/experimental_evaluation/)
 
-Development validation used **macOS arm64**, Python **3.14.7**, pinned dependencies and authenticated MongoDB **9.0.8** in Docker. The development MongoDB container used **2 CPUs and 4 GiB RAM**. On a Windows laptop, the recommended starting point is **Ubuntu under WSL 2 with Docker Desktop WSL integration**. Compatibility on the intended benchmark laptop remains unverified.
+The source ZIP and controls checksums come from Member C's provenance note. She reports that the original ZIP, controls file, raw run directories and receipts were retained privately. Independent verification of their contents, including the source hashes recorded at execution and the digests of the original freeze files, requires access to those files.
 
-Run formal calibration and comparative benchmarks on the **same qualified host**, using a local deployment and agreed controls. Record the actual hardware and OS, MongoDB build and resource limits, plan-cache and data-cache policies, workload order, warm-ups, measured repetitions, p95 method and timeout settings before timing. These formal settings await confirmation. [Setup and calibration controls](docs/research/M3_RUNNER.md)
+### Earlier experiments and development checks
 
-## Formal Experimental Results
+- **Historical gap test.** Forced collection scans had lower median server diagnostic times in 9 of 18 cases. These timings came from `explain`.
+- **Feasibility pilot.** A separate seed-42 dataset produced a mean end-to-end reduction of 15.9963% across 12 held-out cases. All 560 measured result identities matched, and E10 was 5.31% slower.
+- **Development validation.** Two offline generations matched 21 artifact hashes and the independent checker verified 120 queries. The 64 automated tests passed. The isolated M5 integration rehearsal checked 280 full-document reads, including warm-ups, and 140 diagnostic plans.
 
-Formal benchmarking across D01–D04 remains pending. Update this section after experimental evaluation with the calibrated thresholds, paired native and policy latencies, strategy-selection accuracy, performance impact ratios, size and distribution comparisons, transferability, sample sensitivity and observed regressions. Detailed results can be linked here once available.
+[Pilot and development summary](docs/research/METHODOLOGY.md#47-summary) · [Dataset validation](evidence/M1_OFFLINE.json) · [Integration evidence](evidence/M5_VALIDATION.json)
 
-## Repository Structure
+## Execution screenshots
 
-```text
-optimizer/       Data generation, workload validation, scan selection and benchmarking
-analysis/        Evidence validation, metrics, reporting and sensitivity analysis
-config/          Public experiment configuration
-tests/           Regression tests and reproduction checks
-evidence/        Sanitized validation records
-docs/
-  research/      Methodology and reproducible setup, execution and analysis guides
-  diagrams/      Editable Mermaid research process and system architecture diagrams
-requirements.txt Pinned Python dependencies
-README.md        Project overview and reproduction instructions
-```
+The development captures show offline generation, tests and reports, along with saved records from live validation. The formal captures show calibration, evaluation and analysis execution.
 
-## Environment Setup
+| Evidence | Screenshot |
+| --- | --- |
+| Development dataset reproduction | [Dataset output](docs/screenshots/Development/02_dataset_reproducibility.png) |
+| Development stored sample and result checks | [Sample verification](docs/screenshots/Development/05_stored_sample_verification.png) · [Conjunctive query](docs/screenshots/Development/08_conjunctive_query_and_result_equivalence.png) |
+| Development automated tests | [Test output](docs/screenshots/Development/10b_automated_test_results.png) |
+| Formal calibration and held-out evaluation | [Calibration execution](docs/screenshots/experimental_evaluation/01_Calibration_D01_Execution.png) · [Evaluation execution](docs/screenshots/experimental_evaluation/05_Evaluation_D01.png) |
+| Formal analysis and metrics | [Analysis execution](docs/screenshots/experimental_evaluation/10_Primary_Analysis_Execution.png) · [Performance summary](docs/screenshots/experimental_evaluation/13_Performance_Summary.png) |
+| Offline sensitivity | [Sensitivity execution](docs/screenshots/experimental_evaluation/11_Offline_Sensitivity_Execution.png) |
 
-Use **Python 3.14.7** in a fresh virtual environment. The dependency pins are **NumPy 2.5.5**, **PyMongo 4.20.2** and **dnspython 2.9.2**. The public configuration leaves the database and port unset. Live setup creates local settings and separate administrator, setup and read-only credentials. Keep authentication data out of source and published evidence.
+[All development screenshots](docs/screenshots/Development/) · [All formal experimental screenshots](docs/screenshots/experimental_evaluation/)
 
-The live runner requires a POSIX main-thread interval timer and file locking. On Windows, use Linux Python inside Ubuntu on WSL 2 and qualify the pinned environment before timing. Native Windows Python lacks the required Unix timer and locking interfaces. Offline reproduction requires no MongoDB service. Live validation requires an explicitly authorized, isolated Docker deployment with MongoDB 9.0.8. [Public setup guide](docs/research/M1_SETUP.md)
+## Installation and offline reproduction
 
-## Reproduction Instructions
+The final submission branch is `main`. For dataset generation and verified development evidence replay, use revision `e2efa1112a4338442b0d1d343db1c0d9eeb433c4`. The archived checks require exact source bytes, and later source annotations on `main` changed those bytes. [Pinned development reproduction ZIP](https://github.com/SalmonHamwich/SEG2102-DBMS/archive/e2efa1112a4338442b0d1d343db1c0d9eeb433c4.zip)
 
-Run commands from the repository root and check each exit status before continuing. Keep failed attempts for diagnosis. Use fresh generation and report paths to preserve previous outputs.
-
-### 1. Install and validate the offline environment
+Extract the ZIP into a fresh directory and run the commands from its root. Use Python **3.14.7**. The requirements pin NumPy 2.5.5, PyMongo 4.20.2 and dnspython 2.9.2. After installation, the checks run offline without MongoDB.
 
 ```sh
-python3 --version
-python3 -m venv .venv
+python3.14 --version
+python3.14 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip check
 .venv/bin/python -B -m optimizer.config config/formal.json
 .venv/bin/python -B -m unittest discover -s tests -v
 ```
 
-Ensure `python3 --version` reports 3.14.7 before creating the environment.
-
-### 2. Generate and verify the datasets
+Generate the datasets twice in separate directories. The independent checker compares 21 artifact hashes, verifies 120 query cases and writes a new validation JSON. A successful `cmp` is silent.
 
 ```sh
 .venv/bin/python -B -m optimizer.datasets generate data/m1-primary
 .venv/bin/python -B -m optimizer.datasets generate data/m1-replay
 .venv/bin/python -B -m optimizer.datasets verify data/m1-primary
-.venv/bin/python -B tests/check_m1.py data/m1-primary data/m1-replay data/m1-validation.json
+.venv/bin/python -B tests/check_m1.py \
+  data/m1-primary data/m1-replay data/m1-validation.json
 cmp data/m1-validation.json evidence/M1_OFFLINE.json
-```
 
-The independent check reconstructs all query results and verifies the two generated inventories. Investigate any mismatch before live setup. Generator source or runtime changes can affect manifest hashes.
-
-### 3. Set up and verify authenticated MongoDB
-
-Follow the [authenticated setup guide](docs/research/M1_SETUP.md) for the approved isolated deployment. It covers version and namespace checks, account provisioning, role denial, collection and index verification, and exact-result validation. Use explicit approval before provisioning or loading. Leave existing and unrelated services and data intact. Review any failed attempt before retrying.
-
-### 4. Verify the stored sample and selector
-
-```sh
 .venv/bin/python -B tests/check_m2.py
-```
-
-For an approved live correctness run on the verified development instance with a scoped reader and the primary inputs, use the calibration-only check below. Inspect the generated validation record. A fresh collection UUID is expected on a separate deployment. Compare the ordered sample IDs, row hashes and result identities on matching data.
-
-```sh
-.venv/bin/python -B -m tests.check_m2_live --approved-environment seg2102-formal
-```
-
-### 5. Reproduce the calibration and execution evidence
-
-```sh
 .venv/bin/python -B tests/check_m3.py
+.venv/bin/python -B -m tests.check_m4
 ```
 
-The [runner guide](docs/research/M3_RUNNER.md) gives the commands for development timeout probes, smoke calibration and replay. Formal calibration and held-out evaluation require separate authorization and confirmed controls. Keep the formal freeze digest independently and use the matching calibration run, data, sample and environment. Development freezes support calibration-case replay only.
+M2–M4 replay the stored-sample checks, recorded calibration and archived development analysis. Stop on a failed check and use fresh output paths.
 
-### 6. Reproduce the analysis and reports
+## Running a new formal benchmark
 
-Choose an unused output name. This offline command regenerates the archived development CSV, JSON and Markdown outputs from public evidence.
+Use the same compatible source tree, deployment and verified inputs throughout calibration and evaluation. Complete the installation and generation steps above first. This procedure collects new measurements under the approved protocol. Hardware, cache state and timing variation can affect the results.
+
+### 1. Set up authenticated MongoDB
+
+Use a local authenticated MongoDB 9.0.8 Docker container named `seg2102-formal`, with database `seg2102_formal`, endpoint `127.0.0.1:27020` and volume `seg2102-formal-data`. On Windows, use Linux Python within Ubuntu on WSL 2 with Docker integration. The runner uses POSIX interval timers and file locking.
+
+For a fresh approved service, use sections 1–3 of the [MongoDB setup guide](docs/research/M1_SETUP.md) to complete preflight, private configuration, credentials, launch and isolation checks. Then run the bootstrap command below once to create separate administrator, setup and read-only benchmark accounts, and load the verified data.
 
 ```sh
-.venv/bin/python -B -m tests.check_m4 --output public-replay
+.venv/bin/python -B -m optimizer.bootstrap \
+  --approved-environment seg2102-formal
+.venv/bin/python -B -m optimizer.setup load \
+  --approved-environment seg2102-formal --directory data/m1-primary
 ```
 
-See the [analysis guide](docs/research/M4_ANALYSIS.md) for validating new runs against retained digests, analyzing complete results and inspecting failures.
+For a newly loaded or existing approved deployment, verify data, indexes, roles and result identities before timing. Record this activity in the cache protocol.
 
-### 7. Rehearse integration on isolated fixtures
+```sh
+.venv/bin/python -B -m optimizer.setup verify \
+  --approved-environment seg2102-formal --directory data/m1-primary
+.venv/bin/python -B -m tests.check_m1_live \
+  --approved-environment seg2102-formal
+```
 
-The [integration guide](docs/research/M5_INTEGRATION.md) documents an optional, separately authorized rehearsal on fresh uniform and Zipf fixtures, with development calibration, protected replay and metric reports. It uses a separate service and scoped accounts. The harness also reads Docker resource metadata from the primary container. Keep both definitions available and run the checks sequentially. The rehearsal leaves the formal datasets intact and its development freeze cannot authorize formal evaluation.
+### 2. Prepare approved controls
 
-## Research Limitations
+Record the qualified host, resource limits, cache policy, execution order, repetitions, deadlines and percentile method. After approval, copy the complete private M1 configuration to a new file. Keep private files outside Git.
 
-- **Estimation and scan costs.** A finite sample can misclassify queries near the threshold and can become stale after writes. Similar joint selectivities can have different single-index marginal costs. The threshold and candidate set limit which access paths can be chosen.
-- **Scope and overhead.** The policy applies to supported numeric range filters. Verification and sample creation have up-front costs, and online estimation adds per-query work. Findings from synthetic static data have limited applicability to production workloads.
-- **Measurement and portability.** Hardware, OS, cache state and execution order affect timings and may change the calibrated threshold. Diagnostic explains describe their own requests. The physical plan of a previously timed native request cannot be inferred from them. Single-repetition smoke results support integration checks.
-- **Sensitivity.** Offline sensitivity analysis is implemented. The timed sensitivity path has mock-test coverage only.
+```sh
+umask 077
+mkdir -p .private/m3
+( set -C; cat .private/m1/formal.json > .private/m3/controls.json )
+```
 
-## Research Status and Conclusion
+Edit the new file using the approved controls. For the reported profile, set `measured_repeats` to `5` and `p95_aggregation` to `"pooled_by_dataset_and_strategy"`. Record the `linear` estimator separately. Check the file and retain its approved SHA-256 independently as `CONTROLS_SHA`.
 
-The research implementation, exact-result validation, preliminary feasibility testing and development integration are complete. Formal performance evaluation and the final research conclusions depend on the approved held-out comparisons, including negative results.
+```sh
+.venv/bin/python -B -m optimizer.config .private/m3/controls.json
+sha256_file() {
+  shasum -a 256 "$1" | cut -d ' ' -f 1
+}
+sha256_file .private/m3/controls.json
+```
+
+### 3. Calibrate and evaluate each dataset
+
+Set `DATASET` to `D01`, `D02`, `D03` or `D04` and run the phases sequentially in the approved order. Set `CONTROLS_SHA` from the retained approval record. Confirm that it matches the local file before each phase.
+
+```sh
+.venv/bin/python -B -m optimizer.runner calibrate "$DATASET" \
+  --approved-environment seg2102-formal --confirmed-controls "$CONTROLS_SHA"
+```
+
+After exit `0`, save the printed run ID as `CAL_ID` and the printed freeze SHA-256 as `FREEZE_SHA`. The run creates `scores.json` and `frozen.json` under `runs/m3/$CAL_ID/`. Check that the freeze file matches the printed digest and record the manifest digest at completion. Keep the console output and digests independently of the run directory.
+
+```sh
+sha256_file "runs/m3/$CAL_ID/frozen.json"
+sha256_file "runs/m3/$CAL_ID/manifest.json"
+```
+
+Use the same dataset with its retained calibration ID and freeze digest. Evaluation verifies the freeze before issuing held-out queries.
+
+```sh
+.venv/bin/python -B -m optimizer.runner evaluate "$DATASET" \
+  --approved-environment seg2102-formal --confirmed-controls "$CONTROLS_SHA" \
+  --calibration-id "$CAL_ID" --freeze-sha256 "$FREEZE_SHA"
+```
+
+Save the evaluation run ID as `EVAL_ID` and record its own manifest digest with `sha256_file "runs/m3/$EVAL_ID/manifest.json"` after success. Retain both run directories and their receipts. Preserve failed runs and keep the threshold fixed throughout evaluation. [Runner details](docs/research/M3_RUNNER.md)
+
+### 4. Generate reports and offline sensitivity analysis
+
+Reporting requires the raw run directories and trusted receipts. The public CSVs are sufficient for plotting. Each `--run` takes a run directory, the trusted SHA-256 of that run's manifest, and the trusted freeze SHA-256 of its calibration.
+
+```sh
+.venv/bin/python -B -m analysis.report \
+  --run "runs/m3/$EVAL_ID" "$EVAL_SHA" "$FREEZE_SHA" \
+  --p95-method linear --output formal-primary
+```
+
+Set `EVAL_SHA` from the saved evaluation receipt. Repeat `--run` for each dataset in a combined report. For calibration reports, supply the calibration directory and its own manifest and freeze digests. Keep calibration and evaluation in separate reports and use a fresh output name under `runs/m4/`.
+
+To reproduce the offline sensitivity grid, use only the D02 and D04 evaluation directories and add `--offline-grid`. Set the variables for each dataset from its evaluation and calibration receipts.
+
+```sh
+.venv/bin/python -B -m analysis.report \
+  --run "runs/m3/$EVAL_D02" "$EVAL_SHA_D02" "$FREEZE_D02" \
+  --run "runs/m3/$EVAL_D04" "$EVAL_SHA_D04" "$FREEZE_D04" \
+  --p95-method linear --offline-grid --output formal-offline-grid
+```
+
+The grid compares sample sizes 100, 1,000 and 10,000 across seeds 123, 124 and 125 at the frozen thresholds. [Analysis details](docs/research/M4_ANALYSIS.md)
+
+## Replot the published results
+
+From the root of a scratch copy with the dependencies installed, run the commands below. The scripts read the published CSVs and write PNGs into `report/figures/`. The original Matplotlib version is unavailable, so rendering can vary.
+
+```sh
+.venv/bin/python -m pip install matplotlib
+.venv/bin/python -B report/scripts/make_figure_01.py
+.venv/bin/python -B report/scripts/make_figure_02.py
+.venv/bin/python -B report/scripts/make_figure_03.py
+.venv/bin/python -B report/scripts/make_figure_04.py
+```
+
+## Repository structure
+
+| Path | Contents |
+| --- | --- |
+| `optimizer/`, `analysis/` | Dataset generation, selector, benchmark runner, metrics and reporting |
+| `config/`, `tests/` | Public settings, automated tests and evidence replay checks |
+| `evidence/`, `evidence/formal/` | Development validation and published formal results |
+| `docs/research/`, `docs/diagrams/`, `docs/screenshots/` | Setup, methods, diagrams and execution evidence |
+| `report/` | Plotting and table scripts, published tables and figures |
+
+## Limitations
+
+- The formal study covers static synthetic data, simple numeric range queries, two sizes, two distributions and one sequential client. The stored sample may not always represent the whole dataset accurately. Query characteristics can also affect which execution strategy is faster.
+- Sample construction has a separate up-front cost. Online latency includes selection and full cursor consumption. Diagnostic explains describe their own requests. The physical plans for earlier ordinary reads remain unknown.
+- Five measured repetitions and a single host limit generalization. The published p95 values can be checked against tables and screenshots. Independent recalculation requires the original per-read logs.
+- Alternate sample sizes were evaluated offline. The separate timed sensitivity path has mock-test coverage only.
 
 ## Research Attribution
 
-The group directed the research question, methodology and interpretation. The implementation extends the team's feasibility prototype. The team's literature review informed the use of forced access-path comparisons, reusable samples and end-to-end measurements. Specific literature claims and citation details require verification against the original publications. [Methodology and design attribution](docs/research/METHODOLOGY.md)
+The group directed the research question, methodology and interpretation. The implementation extends the team's feasibility prototype. The literature review informed the forced access-path comparisons, reuse of random samples and end-to-end measurements. Verify specific literature claims and citation details against the original publications. [Methodology and design attribution](docs/research/METHODOLOGY.md)

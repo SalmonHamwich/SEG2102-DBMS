@@ -21,7 +21,9 @@ On the original development host, use the recorded M3 probe, smoke and replay di
 
 The development option refers specifically to the three manifest hashes recorded in M3_VALIDATION.json. The development grid uses D02 and D04 C01–C18, the declared three sizes and seeds, and 0.30 solely as a development reference. P95 is omitted by default. For a calculation check, both `--p95-method linear` and `--development-p95-scope per_case` can be supplied. With one measured observation the percentile equals that one value.
 
-## Future formal analysis
+## Formal analysis and offline sensitivity
+
+Formal analysis is complete for D01–D04, including the offline sensitivity grid for D02 and D04. [Formal results](../../evidence/formal/primary/summary.md) · [Offline sensitivity results](../../evidence/formal/offline-grid/offline_samples.csv)
 
 Member C must confirm the measurement and analysis protocol before use. Retain the original M3 run store and record the manifest digest independently at completion, alongside the primary freeze digest. The following template uses shell variables for an existing successful run, its trusted manifest digest, the separately retained calibration digest and the agreed percentile method.
 
